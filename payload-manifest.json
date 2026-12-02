@@ -1,0 +1,223 @@
+{
+  "version": "5a0ab9a5c2207b66",
+  "rawBytes": 243229750,
+  "compressedBytes": 192686853,
+  "startupBytes": 70477397,
+  "optionalVoicePacks": true,
+  "hasVoicePackLoader": true,
+  "optionalChapterContent": false,
+  "hasChapterContentLoader": false,
+  "hasVideoClipLoader": true,
+  "largestPartBytes": 16724162,
+  "payloads": {
+    "index.wasm": {
+      "bytes": 39514754,
+      "type": "application/wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "startup": true,
+      "parts": [
+        {
+          "path": "payload/index.wasm-00-1ab08cebb48beff4.gz",
+          "rawBytes": 39514754,
+          "compressedBytes": 10170592,
+          "sha256": "1ab08cebb48beff4254d14fe2f03c6ee8aa17aba46240e92cce2e326f57fc1d5"
+        }
+      ]
+    },
+    "index.pck": {
+      "bytes": 68910564,
+      "type": "application/octet-stream",
+      "sha256": "7744aa38e2d5c411947a32ec776b4832bb5f8954ec3ec72b10394e82c764f534",
+      "startup": true,
+      "parts": [
+        {
+          "path": "payload/index.pck-00-d2d221850df4d3a7.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16506667,
+          "sha256": "d2d221850df4d3a742217ef8bc44935f3de549fa2cced86b58df403f18116a16"
+        },
+        {
+          "path": "payload/index.pck-01-2d9dccfe632e3674.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16592416,
+          "sha256": "2d9dccfe632e36745b158d3b5f9e93737eb63fc989974c68cf8a879dea1d7db4"
+        },
+        {
+          "path": "payload/index.pck-02-1347afaa6c72c25b.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16389226,
+          "sha256": "1347afaa6c72c25bdfdaeab5a6f30922510a8e10e3085266af3c7a25002732f9"
+        },
+        {
+          "path": "payload/index.pck-03-51c327353bd558c0.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 10169704,
+          "sha256": "51c327353bd558c087da1cf33808ac5c59bf1d5fac3134c43a2d9edba2d0f163"
+        },
+        {
+          "path": "payload/index.pck-04-360848cc35ab1483.gz",
+          "rawBytes": 1801700,
+          "compressedBytes": 648792,
+          "sha256": "360848cc35ab1483091bad09b4ebec4f23007f55121d27d3f557763c1547c569"
+        }
+      ]
+    },
+    "voices-fr.pck": {
+      "bytes": 48610364,
+      "type": "application/octet-stream",
+      "sha256": "adc5644be41db079f7e287608a15af6f931e4231958d6b415284368ec5a3722c",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr.pck-00-637bf898e10a5afd.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 14477947,
+          "sha256": "637bf898e10a5afdc97985a4fbb1bf5c08710e70c4ccdc6e919bb842957f1f07"
+        },
+        {
+          "path": "payload/voices-fr.pck-01-5e6e5ce613d7106c.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 14579736,
+          "sha256": "5e6e5ce613d7106c732d639bbe736a0ebaeebdf3002aaab9fff60d22ba77c175"
+        },
+        {
+          "path": "payload/voices-fr.pck-02-c13463f557ff82d4.gz",
+          "rawBytes": 15055932,
+          "compressedBytes": 12956357,
+          "sha256": "c13463f557ff82d40e4c610aa5acae3938c298a1b8da2a218e3feb2792541857"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_alley_alley_gum_look.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en.pck": {
+      "bytes": 59922328,
+      "type": "application/octet-stream",
+      "sha256": "3fd540eafb4ff99cfa9f074d9c869075969ba0fda3af9ce4e554fb465c46e6d8",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en.pck-00-425f5c29568a7bd5.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 15218593,
+          "sha256": "425f5c29568a7bd51d5d2e356a7730e4c5f59e360ed7213bee67f724ba16aeaa"
+        },
+        {
+          "path": "payload/voices-en.pck-01-6973e58242110e00.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 15351901,
+          "sha256": "6973e58242110e00f814aed862caf7cce9b036c1db2697047b37194b0a8ffff9"
+        },
+        {
+          "path": "payload/voices-en.pck-02-61028ff2fcc091f2.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 15155174,
+          "sha256": "61028ff2fcc091f2ecd48dcb58da6732af71488edc1c485935b6dfdb894fe2ea"
+        },
+        {
+          "path": "payload/voices-en.pck-03-c8847638a1d28b5c.gz",
+          "rawBytes": 9590680,
+          "compressedBytes": 8310113,
+          "sha256": "c8847638a1d28b5cd137b2de1584b19a23dda3adcf0f5c273073925ebd887ff8"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_alley_alley_gum_look.ogg",
+        "fallback_language": ""
+      }
+    },
+    "video-fallback-logo_intro.pck": {
+      "bytes": 2032012,
+      "type": "application/octet-stream",
+      "sha256": "a830a958bebec78bb7aadf1bd08a9060d0ea9adb8933cc425e545f569f1411b3",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-logo_intro.pck-00-bface7627752fcb5.gz",
+          "rawBytes": 2032012,
+          "compressedBytes": 2013923,
+          "sha256": "bface7627752fcb58d80ea02215151cca292587952f72341d8069b7530227f0a"
+        }
+      ],
+      "videoFallback": {
+        "id": "logo_intro",
+        "sample_resource": "res://game/media/video/logo_intro.ogv"
+      }
+    },
+    "video-fallback-intro_new_game.pck": {
+      "bytes": 6333712,
+      "type": "application/octet-stream",
+      "sha256": "0bdc1072a0cb53f857e9561e0cce96293a2fce0073834331a0e0d40168ad6ad6",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-intro_new_game.pck-00-8bbe8dbf7e7d7b8b.gz",
+          "rawBytes": 6333712,
+          "compressedBytes": 6296039,
+          "sha256": "8bbe8dbf7e7d7b8ba603499f683f644e2a230989d1e35898b80915fa9977a0a2"
+        }
+      ],
+      "videoFallback": {
+        "id": "intro_new_game",
+        "sample_resource": "res://game/media/video/intro_new_game.ogv"
+      }
+    },
+    "video-fallback-premium_main_background_loop.pck": {
+      "bytes": 17906016,
+      "type": "application/octet-stream",
+      "sha256": "a79b2920fd5a7463bbdf95eca368fd52031a4cc651e6764b9e50050eaa7e3007",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-premium_main_background_loop.pck-00-8ab8d698ad4ef0ae.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16724162,
+          "sha256": "8ab8d698ad4ef0ae049655d9d4d796c2c48f6ebb7f8115c2e6b9ec8bd0c59e3f"
+        },
+        {
+          "path": "payload/video-fallback-premium_main_background_loop.pck-01-aebb695649501d73.gz",
+          "rawBytes": 1128800,
+          "compressedBytes": 1125511,
+          "sha256": "aebb695649501d7318ec4a31f18fabc1c385b7005b44371f23ed0d533a638690"
+        }
+      ],
+      "videoFallback": {
+        "id": "premium_main_background_loop",
+        "sample_resource": "res://game/media/video/premium_main_background_loop.ogv"
+      }
+    }
+  },
+  "copied": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.icon.png",
+    "index.js",
+    "index.png"
+  ],
+  "videos": [
+    {
+      "id": "logo_intro",
+      "path": "clips/logo_intro-4b15dca1d882f61a.mp4",
+      "bytes": 1830294,
+      "sha256": "4b15dca1d882f61a657d9e5b70481e7a8241ddba2c3018c551f6b26b7f9827a8"
+    },
+    {
+      "id": "intro_new_game",
+      "path": "clips/intro_new_game-fb0f9df296daf9b4.mp4",
+      "bytes": 5340542,
+      "sha256": "fb0f9df296daf9b4e4482c095144d6b17d2e7a5fd37c3eaf44ead43025ad8f90"
+    },
+    {
+      "id": "premium_main_background_loop",
+      "path": "clips/premium_main_background_loop-e8e5a4d040c2e491.mp4",
+      "bytes": 15475466,
+      "sha256": "e8e5a4d040c2e491684013bb94ea6b762d9fab79001e3cbebced2f43b0398a11"
+    }
+  ],
+  "videoBytes": 22646302
+}
