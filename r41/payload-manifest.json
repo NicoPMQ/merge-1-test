@@ -1,8 +1,8 @@
 {
-  "version": "de8a442ebe080cda",
-  "rawBytes": 336399866,
-  "compressedBytes": 285597835,
-  "startupBytes": 58247799,
+  "version": "3483ef66dc871130",
+  "rawBytes": 335144786,
+  "compressedBytes": 285575077,
+  "startupBytes": 58225041,
   "optionalVoicePacks": true,
   "hasVoicePackLoader": true,
   "optionalChapterContent": true,
@@ -25,16 +25,16 @@
       ]
     },
     "index.pck": {
-      "bytes": 55618848,
+      "bytes": 54363768,
       "type": "application/octet-stream",
-      "sha256": "87dfe8900871dfdcbe6e0bc3b3c9a646c896e814d243c302df77e21ba7f1e9d3",
+      "sha256": "efb87890122cfd09b8b5e4b45d9527bfab71380b00e11f518b9d1db9a0e40d38",
       "startup": true,
       "parts": [
         {
-          "path": "payload/index.pck-00-ce49249782cf6b30.gz",
+          "path": "payload/index.pck-00-d20f64138bd349c2.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16292951,
-          "sha256": "ce49249782cf6b3079ac51f68e12eeed474b66518168ed959d9c25cce4f1a18f"
+          "compressedBytes": 16292952,
+          "sha256": "d20f64138bd349c202fb24534a333f584aa30c44e6c7b3b1df21fc521a523eb4"
         },
         {
           "path": "payload/index.pck-01-9497bc06f5efabea.gz",
@@ -43,16 +43,16 @@
           "sha256": "9497bc06f5efabeaafb35a11b8282e292d079e3fd3786de7cf0d987749555c55"
         },
         {
-          "path": "payload/index.pck-02-b243104d140275e1.gz",
+          "path": "payload/index.pck-02-5dad170390bbc95d.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 14282910,
-          "sha256": "b243104d140275e1989b20627483dc99d1a70b8e4376ba34b982cd451d5a469e"
+          "compressedBytes": 14326446,
+          "sha256": "5dad170390bbc95d68fdec1f1b0ad932b7e1ff5627168b9c7f0d9585042a34e1"
         },
         {
-          "path": "payload/index.pck-03-0d552b1c58af34ab.gz",
-          "rawBytes": 5287200,
-          "compressedBytes": 1255759,
-          "sha256": "0d552b1c58af34abfab257861e8300e4d4f1b8b9067f95ee9f66801e544ad6f0"
+          "path": "payload/index.pck-03-62cbe767850e5738.gz",
+          "rawBytes": 4032120,
+          "compressedBytes": 1189464,
+          "sha256": "62cbe767850e573834bc6991fda4aea47bd474c81d6825aa057db73a4d09c141"
         }
       ]
     },
