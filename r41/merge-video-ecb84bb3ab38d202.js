@@ -6,11 +6,15 @@
     let sequence = 0;
     let interacted = Boolean(navigator.userActivation?.hasBeenActive);
 
-    function activateAudio() {
+    function activateAudio(event) {
+        if (!event.isTrusted || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return;
         interacted = true;
         if (current && !current.video.loop) current.video.muted = false;
     }
-    window.addEventListener("pointerdown", activateAudio, { passive: true, capture: true });
+    window.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse") activateAudio(event);
+    }, { passive: true, capture: true });
+    window.addEventListener("touchend", activateAudio, { passive: true, capture: true });
     window.addEventListener("keydown", activateAudio, { passive: true, capture: true });
     document.addEventListener("visibilitychange", () => {
         if (!current) return;
@@ -164,4 +168,4 @@
             if (current?.serial === serial) current.video.volume = Math.max(0, Math.min(1, volume));
         },
     }) });
-})({"logo_intro":"clips/logo_intro-411c672867b95fa8.mp4","intro_new_game":"clips/intro_new_game-672948d4f12fcff8.mp4","premium_main_background_loop":"clips/premium_main_background_loop-358aca6736290eb6.mp4"});
+})({"logo_intro":"clips/logo_intro-362accfb6d6155ec.mp4","intro_new_game":"clips/intro_new_game-305739a22050acad.mp4","premium_main_background_loop":"clips/premium_main_background_loop-358aca6736290eb6.mp4"});
