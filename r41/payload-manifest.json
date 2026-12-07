@@ -1,14 +1,14 @@
 {
-  "version": "356baad4f5062424",
-  "rawBytes": 440292986,
-  "compressedBytes": 388323987,
-  "startupBytes": 30658113,
+  "version": "fc3ece445c2663ee",
+  "rawBytes": 441128634,
+  "compressedBytes": 389153119,
+  "startupBytes": 30657919,
   "optionalVoicePacks": true,
   "hasVoicePackLoader": true,
   "optionalChapterContent": true,
   "hasChapterContentLoader": true,
   "hasVideoClipLoader": true,
-  "largestPartBytes": 16767722,
+  "largestPartBytes": 16769620,
   "payloads": {
     "index.wasm": {
       "bytes": 39514754,
@@ -25,22 +25,22 @@
       ]
     },
     "index.pck": {
-      "bytes": 27150160,
+      "bytes": 27150096,
       "type": "application/octet-stream",
-      "sha256": "db11803c772c6b705d556a982344884e0552375d8104c20c7a30de8c2feed191",
+      "sha256": "b1a51c01519b4b627e231aebd02479e4300054c21a1493bb6bcb8436a3a613f9",
       "startup": true,
       "parts": [
         {
-          "path": "payload/index.pck-00-ddbd4bb5a59eb84c.gz",
+          "path": "payload/index.pck-00-750c0c77ee74e8a3.gz",
           "rawBytes": 16777216,
           "compressedBytes": 16159153,
-          "sha256": "ddbd4bb5a59eb84cf067e88e1ed8f2cfe108d2a51001cf98c8d826936cf3723c"
+          "sha256": "750c0c77ee74e8a3e815ade238713c9354dbfb23501ebeb9ba6eef7a9a0f724c"
         },
         {
-          "path": "payload/index.pck-01-6245d423b30b601e.gz",
-          "rawBytes": 10372944,
-          "compressedBytes": 4328368,
-          "sha256": "6245d423b30b601e26fdf9ff99a7dddbc441b34f2caaa8dc3382b17127a1bb8b"
+          "path": "payload/index.pck-01-a9746d830b8e0c73.gz",
+          "rawBytes": 10372880,
+          "compressedBytes": 4328174,
+          "sha256": "a9746d830b8e0c73e9f1041806d3c883b42eba309c48479f513266f5f8cad3de"
         }
       ]
     },
@@ -197,16 +197,16 @@
       }
     },
     "chapter-content.pck": {
-      "bytes": 227102440,
+      "bytes": 227938152,
       "type": "application/octet-stream",
-      "sha256": "f37649dad580c6e2fa7dd2e06574f87da8fdd844150c0c9be8b3b931184f1ee3",
+      "sha256": "3918126ff5c749bd491b70dfa9691a7a5b01a693dc8583b68156b44758445a82",
       "startup": false,
       "parts": [
         {
-          "path": "payload/chapter-content.pck-00-b169349468729609.gz",
+          "path": "payload/chapter-content.pck-00-ae1806b2563ae5e3.gz",
           "rawBytes": 16777216,
           "compressedBytes": 16722444,
-          "sha256": "b1693494687296093fd8dc3d432971fd9c391b4116a0818be16d6b8193810a09"
+          "sha256": "ae1806b2563ae5e3a74f19804fbbc5d05af730605554d7483adf3c61841881cd"
         },
         {
           "path": "payload/chapter-content.pck-01-2912a6939e48ffeb.gz",
@@ -215,76 +215,76 @@
           "sha256": "2912a6939e48ffebbd86f941e6d4ba7e6ffe3cd5c7b2252725feb86175740c40"
         },
         {
-          "path": "payload/chapter-content.pck-02-a1df348fd38292af.gz",
+          "path": "payload/chapter-content.pck-02-24038d25cde5fdd8.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16703535,
-          "sha256": "a1df348fd38292af9c4c40001ed71ee531c913df8799e9d1aed211dacaea0bcc"
+          "compressedBytes": 16703605,
+          "sha256": "24038d25cde5fdd8934b06bfcce44fb4ebe5caeeafad0fad3ab5ac96349e1cad"
         },
         {
-          "path": "payload/chapter-content.pck-03-5758cd93f3fe870b.gz",
+          "path": "payload/chapter-content.pck-03-fd074755617c5daa.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16714996,
-          "sha256": "5758cd93f3fe870bff2065ee67772bedc2ef962247b03c6149638b2512d8b961"
+          "compressedBytes": 16715045,
+          "sha256": "fd074755617c5daa8da9300e73cd527018a98bef2e5c7ac97876f0720fdcaa83"
         },
         {
-          "path": "payload/chapter-content.pck-04-94c78db288effbcf.gz",
+          "path": "payload/chapter-content.pck-04-2ca47988ea686b56.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16759812,
-          "sha256": "94c78db288effbcfe9276361486f7ca21ec7673205f589bfbbfedb6bafd5a8b8"
+          "compressedBytes": 16759751,
+          "sha256": "2ca47988ea686b5689b3f84fde983258500156e97bc49de1c324d0107293d373"
         },
         {
-          "path": "payload/chapter-content.pck-05-ba8946b8fddd5802.gz",
+          "path": "payload/chapter-content.pck-05-5f2dab7b6071d5bd.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16743623,
-          "sha256": "ba8946b8fddd5802cf4eaa5be9672e4e500ec73986e9581d8ca08f0660f04cd1"
+          "compressedBytes": 16743666,
+          "sha256": "5f2dab7b6071d5bd11fd51c3df92457ffcaa85103c6786bc8ada7e3c075e6327"
         },
         {
-          "path": "payload/chapter-content.pck-06-dfc4767fce23553f.gz",
+          "path": "payload/chapter-content.pck-06-87ec06c8c2cbc5ef.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16725531,
-          "sha256": "dfc4767fce23553fc212c3b96108fb26066dc028714de8e4ea6733cbcac42990"
+          "compressedBytes": 16724953,
+          "sha256": "87ec06c8c2cbc5efea2491e5bc8b6a844676d4eb93e8409b79bd48c82641da9d"
         },
         {
-          "path": "payload/chapter-content.pck-07-cd621dcd93859168.gz",
+          "path": "payload/chapter-content.pck-07-cdc41b77b2b3f314.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16437739,
-          "sha256": "cd621dcd93859168dac964dbcdd8653a5cc99a10b607d912a998f374afcd63d8"
+          "compressedBytes": 16429334,
+          "sha256": "cdc41b77b2b3f314561fe4735e6bf4be50e51bc498000e3b880b9b450a3af846"
         },
         {
-          "path": "payload/chapter-content.pck-08-68974b06a27d5be5.gz",
+          "path": "payload/chapter-content.pck-08-e44176d14495db23.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16693066,
-          "sha256": "68974b06a27d5be507a23aaf0bd3f54c74ba468251fd12db91964969a3e4d9fd"
+          "compressedBytes": 16694769,
+          "sha256": "e44176d14495db23d7bfbcb2ceaea658cac5fc4f81a2fbe1a152966cb1a3ec82"
         },
         {
-          "path": "payload/chapter-content.pck-09-1cbe51847552f357.gz",
+          "path": "payload/chapter-content.pck-09-e4fb6b65119629d1.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16685161,
-          "sha256": "1cbe51847552f3571b43243a7c38d6e4d36a38181c009b928815353fba9dd31a"
+          "compressedBytes": 16700161,
+          "sha256": "e4fb6b65119629d164212fc175c49b610cdd9392991535de76a106a93e34df35"
         },
         {
-          "path": "payload/chapter-content.pck-10-01f95ebeea24fc8c.gz",
+          "path": "payload/chapter-content.pck-10-53dc0ebd8b9067e0.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16628857,
-          "sha256": "01f95ebeea24fc8c5bab153dcc33568ab07826879223e07909957fdc9b5edbbc"
+          "compressedBytes": 16613679,
+          "sha256": "53dc0ebd8b9067e04d3da2a2ac67afb1e30dc1bd31c90b6ba2d5529eeff4b97e"
         },
         {
-          "path": "payload/chapter-content.pck-11-375544e79698dbb0.gz",
+          "path": "payload/chapter-content.pck-11-fedb8abeaaa88916.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16767722,
-          "sha256": "375544e79698dbb0859a3d9bc405b34a8c6bbbfae7deb015740c4672c2771e07"
+          "compressedBytes": 16769620,
+          "sha256": "fedb8abeaaa889164d4b8c788694360cfbd6c8e9b58b70c9a96f40fccc2ece7a"
         },
         {
-          "path": "payload/chapter-content.pck-12-988d72bfc69925ae.gz",
+          "path": "payload/chapter-content.pck-12-46aa057deb048268.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16204972,
-          "sha256": "988d72bfc69925ae6a36c0359182e55c05455f2f9dd7527d1eebed1cc1b3ccaf"
+          "compressedBytes": 16216239,
+          "sha256": "46aa057deb048268176614b86753ef59add90ebac3771f5d30641ca3e2deaa83"
         },
         {
-          "path": "payload/chapter-content.pck-13-bcacf3b892c7e668.gz",
-          "rawBytes": 8998632,
-          "compressedBytes": 8599109,
-          "sha256": "bcacf3b892c7e668fe16c0ae3a3670fee32ad555ed5ba9f27e8a500b5c1863fd"
+          "path": "payload/chapter-content.pck-13-31da25d1bbd2e432.gz",
+          "rawBytes": 9834344,
+          "compressedBytes": 9422627,
+          "sha256": "31da25d1bbd2e4327849b03f4b6d5b1da14f1779d708d99273cb716ed8c3644b"
         }
       ],
       "chapter": {
