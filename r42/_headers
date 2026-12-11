@@ -1,0 +1,31 @@
+/payload/*
+  Content-Type: application/gzip
+  Cache-Control: public, max-age=31536000, immutable
+
+/clips/*
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/index.apple-touch-icon.png
+  Cache-Control: no-cache
+
+/index.audio.position.worklet.js
+  Cache-Control: no-cache
+
+/index.audio.worklet.js
+  Cache-Control: no-cache
+
+/index.icon.png
+  Cache-Control: no-cache
+
+/index.js
+  Cache-Control: no-cache
+
+/index.png
+  Cache-Control: no-cache

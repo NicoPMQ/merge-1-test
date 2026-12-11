@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Merge_1 · Project Zero</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #030406;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<style>
+  #mobile-safe-area { display: none; }
+  html[data-merge-phone] #mobile-safe-area {
+    display: block;
+    position: fixed;
+    inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    pointer-events: none;
+    z-index: 3;
+  }
+  html[data-merge-phone] #canvas { position: fixed !important; }
+  #mobile-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+  }
+  #mobile-safe-area button {
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    color: #e5f2ee;
+    background: #101b20;
+    border: 1px solid #719594;
+    border-radius: 8px;
+    font: 600 16px/1.2 system-ui, sans-serif;
+  }
+  #mobile-tools output:not(:empty) {
+    flex-basis: 100%;
+    font: 14px/1.2 system-ui, sans-serif;
+    text-align: center;
+  }
+  #mobile-exit { position: absolute; top: 4px; right: 4px; }
+  #mobile-safe-area [hidden] { display: none; }
+  #mobile-rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 24px;
+    color: #e5f2ee;
+    background: radial-gradient(circle at 50% 42%, #14253a 0%, #070c16 72%);
+    font: 600 20px/1.3 system-ui, sans-serif;
+    text-align: center;
+    touch-action: none;
+  }
+  #mobile-rotate[hidden] { display: none; }
+  #mobile-rotate p { margin: 0; letter-spacing: 0.04em; }
+  #mobile-rotate .phone {
+    width: 62px;
+    height: 112px;
+    border: 3px solid #7fe3dc;
+    border-radius: 12px;
+    box-shadow: 0 0 22px #7fe3dc55, inset 0 0 0 5px #070c16, inset 0 0 0 6px #7fe3dc44;
+    animation: mobile-rotate-turn 2.4s ease-in-out infinite;
+  }
+  #mobile-rotate button {
+    min-height: 48px;
+    padding: 10px 22px;
+    color: #070c16;
+    background: #7fe3dc;
+    border: 0;
+    border-radius: 24px;
+    font: 700 17px/1.2 system-ui, sans-serif;
+  }
+  @keyframes mobile-rotate-turn {
+    0%, 22% { transform: rotate(0deg); }
+    55%, 82% { transform: rotate(-90deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-rotate .phone { animation: none; transform: rotate(-90deg); }
+  }
+</style>
+<div id="mobile-safe-area">
+  <div id="mobile-tools" hidden>
+    <button type="button" id="mobile-zoom"></button>
+    <button type="button" id="mobile-landscape"></button>
+    <output role="status"></output>
+  </div>
+  <button type="button" id="mobile-exit" hidden></button>
+</div>
+<div id="mobile-rotate" role="alertdialog" aria-labelledby="mobile-rotate-text" hidden>
+  <div class="phone" aria-hidden="true"></div>
+  <p id="mobile-rotate-text"></p>
+  <button type="button" id="mobile-rotate-lock" hidden></button>
+</div>
+<script>
+(() => {
+  if (!matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) > 600) return;
+
+  const root = document.documentElement;
+  const canvas = document.getElementById("canvas");
+  const safeArea = document.getElementById("mobile-safe-area");
+  const toolbar = document.getElementById("mobile-tools");
+  const zoom = document.getElementById("mobile-zoom");
+  const landscape = document.getElementById("mobile-landscape");
+  const exit = document.getElementById("mobile-exit");
+  const message = toolbar.querySelector("output");
+  const rotate = document.getElementById("mobile-rotate");
+  const rotateText = document.getElementById("mobile-rotate-text");
+  const rotateLock = document.getElementById("mobile-rotate-lock");
+  const viewport = document.querySelector('meta[name="viewport"]');
+  if (viewport && !viewport.content.includes("viewport-fit")) viewport.content += ", viewport-fit=cover";
+  const scene = { x: 0, y: 0, w: 1920, h: 1080 };
+  let panel = scene;
+  let screenKind = "film";
+  let language = navigator.language.startsWith("fr") ? "fr" : "en";
+  let frameMenu = true;
+  let ownsFullscreen = false;
+  let scheduled = false;
+  let portraitOptions = false;
+  let lastPixelRatio = devicePixelRatio;
+  root.dataset.mergePhone = "";
+  const label = (fr, en) => language === "fr" ? fr : en;
+
+  function redraw() {
+    scheduled = false;
+    const safe = safeArea.getBoundingClientRect();
+    const portraitMenu = screenKind === "menu" && safe.height > safe.width;
+    const nextPortraitOptions = screenKind === "options" && safe.height > safe.width;
+    const portraitSaves = screenKind === "saves" && safe.height > safe.width;
+    toolbar.hidden = !portraitMenu;
+    exit.hidden = !(ownsFullscreen && document.fullscreenElement);
+    zoom.textContent = frameMenu ? label("Vue entière", "Full view") : label("Agrandir le menu", "Enlarge menu");
+    landscape.textContent = label("Paysage", "Landscape");
+    exit.textContent = label("Revenir", "Return");
+    root.dataset.mergeScreen = ["options", "saves"].includes(screenKind) ? "dialog" : screenKind;
+    // The scene and its films are drawn for a wide screen. The menus have their own upright view.
+    const mustRotate = ["game", "film"].includes(screenKind) && safe.height > safe.width;
+    rotateText.textContent = label("Tourne ton téléphone pour jouer", "Turn your phone to play");
+    rotateLock.textContent = label("Passer en paysage", "Switch to landscape");
+    rotateLock.hidden = !(root.requestFullscreen && screen.orientation?.lock) || !!document.fullscreenElement;
+    if (mustRotate !== !rotate.hidden) {
+      rotate.hidden = !mustRotate;
+      // The game holds itself with its own pause while this page covers it.
+      if (mustRotate) window.dispatchEvent(new Event("merge-rotate-phone"));
+    }
+
+    const framed = (portraitMenu && frameMenu) || nextPortraitOptions || portraitSaves;
+    root.dataset.mergeView = framed ? "framed" : "full";
+    const box = framed ? panel : scene;
+    const header = portraitMenu ? toolbar.offsetHeight : 0;
+    const pad = framed ? 10 : 0;
+    const scale = Math.max(0.01, Math.min((safe.width - 2 * pad) / box.w,
+      (safe.height - header - 2 * pad) / box.h));
+    const w = scene.w * scale;
+    const h = scene.h * scale;
+    const x = safe.left + safe.width / 2 - (box.x + box.w / 2) * scale;
+    const y = safe.top + (safe.height + header) / 2 - (box.y + box.h / 2) * scale;
+    // Do not allocate backing pixels for the black bars or beyond the source artwork.
+    lastPixelRatio = devicePixelRatio;
+    const pixelsPerCss = Math.min(lastPixelRatio, scene.w / w);
+    const pixelWidth = Math.max(1, Math.round(w * pixelsPerCss));
+    const pixelHeight = Math.max(1, Math.round(h * pixelsPerCss));
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    Object.assign(canvas.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    canvas.dispatchEvent(new Event("merge-canvas-layout"));
+    if (nextPortraitOptions !== portraitOptions) {
+      portraitOptions = nextPortraitOptions;
+      window.dispatchEvent(new Event("merge-options-layout"));
+    }
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(redraw);
+  }
+
+  window.MergeMobileMenu = {
+    portrait_options() {
+      const safe = safeArea.getBoundingClientRect();
+      return safe.height > safe.width;
+    },
+    show_screen(kind, lang, x, y, w, h) {
+      if (screenKind !== kind || language !== lang) message.textContent = "";
+      screenKind = kind;
+      language = lang;
+      panel = w > 0 && h > 0 ? { x, y, w, h } : scene;
+      schedule();
+    }
+  };
+  zoom.addEventListener("click", () => { frameMenu = !frameMenu; schedule(); });
+
+  async function releaseFullscreen() {
+    if (!ownsFullscreen) return;
+    ownsFullscreen = false;
+    try { screen.orientation?.unlock?.(); } catch { /* Some browsers manage orientation themselves. */ }
+    try { if (document.fullscreenElement === root) await document.exitFullscreen(); }
+    catch { /* The browser may already have left fullscreen during rotation. */ }
+    finally { schedule(); }
+  }
+  async function goLandscape() {
+    try {
+      if (!root.requestFullscreen || !screen.orientation?.lock || document.fullscreenElement) throw Error();
+      await root.requestFullscreen();
+      ownsFullscreen = true;
+      await screen.orientation.lock("landscape");
+      schedule();
+    } catch {
+      await releaseFullscreen();
+      message.textContent = label("Pour le paysage, tournez l’appareil.", "Turn your device for landscape.");
+      schedule();
+    }
+  }
+  landscape.addEventListener("click", goLandscape);
+  rotateLock.addEventListener("click", goLandscape);
+  exit.addEventListener("click", releaseFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) releaseFullscreen();
+    schedule();
+  });
+  new ResizeObserver(schedule).observe(safeArea);
+  window.addEventListener("resize", schedule);
+  // Some density changes leave the safe area's CSS dimensions unchanged.
+  setInterval(() => {
+    if (!document.hidden && devicePixelRatio !== lastPixelRatio) schedule();
+  }, 250);
+  redraw();
+})();
+</script>
+
+		<script src="merge-payload-06659d30cc42c6d7.js"></script>
+		<script src="merge-video-06659d30cc42c6d7.js"></script>
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27554304,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+if (window.MergeMobileMenu) GODOT_CONFIG.canvasResizePolicy = 0;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	window.addEventListener('merge-payload-error', (event) => displayFailureNotice(event.detail), { once: true });
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
