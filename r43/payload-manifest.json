@@ -1,8 +1,8 @@
 {
-  "version": "16da3692695a890b",
-  "rawBytes": 2135170950,
-  "compressedBytes": 1719122377,
-  "startupBytes": 37818135,
+  "version": "2f5720e6cb504f4f",
+  "rawBytes": 2135170378,
+  "compressedBytes": 1719120012,
+  "startupBytes": 37815770,
   "optionalVoicePacks": true,
   "hasVoicePackLoader": true,
   "optionalChapterContent": true,
@@ -25,28 +25,28 @@
       ]
     },
     "index.pck": {
-      "bytes": 37677728,
+      "bytes": 37677156,
       "type": "application/octet-stream",
-      "sha256": "fa5a1f07e75a016168540ffcb3da4a880e9f1b6a71748dc4e8c2973d38cb7b3a",
+      "sha256": "44bea5c59b8da1698d6ba2fb5ba8f5cc879707752089e91c190c7165b6ac3b99",
       "startup": true,
       "parts": [
         {
-          "path": "payload/index.pck-00-8100ccc83d8ee1d5.gz",
+          "path": "payload/index.pck-00-967d7fca601ac531.gz",
           "rawBytes": 16777216,
           "compressedBytes": 16159003,
-          "sha256": "8100ccc83d8ee1d514ae93b3e93c78244e3d02df81ae49bb76639bfd31b150d7"
+          "sha256": "967d7fca601ac53177353dc96ee0cb231b6ec403ce744a0c7440d859664716c2"
         },
         {
-          "path": "payload/index.pck-01-68227aab77a86a0e.gz",
+          "path": "payload/index.pck-01-d010b0b6434de1f7.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 7756985,
-          "sha256": "68227aab77a86a0e0dc418988209d10604c331d4adcb22550fd0b3d1b926a6ef"
+          "compressedBytes": 7754883,
+          "sha256": "d010b0b6434de1f7f5ba9181185ad931112026320637b68a4a0113a4e90bf37e"
         },
         {
-          "path": "payload/index.pck-02-bda702e4afffea94.gz",
-          "rawBytes": 4123296,
-          "compressedBytes": 3731555,
-          "sha256": "bda702e4afffea946404866028ce21890275151c43de4eb92b982fe1254b2aaf"
+          "path": "payload/index.pck-02-acc94ebe919b5914.gz",
+          "rawBytes": 4122724,
+          "compressedBytes": 3731292,
+          "sha256": "acc94ebe919b59140f3e290f2d2214940707cc1d30703e9d89c3f9c417f31ed2"
         }
       ]
     },
