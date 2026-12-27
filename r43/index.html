@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Merge_1 · Project Zero</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #030406;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<style>
+  #mobile-safe-area { display: none; }
+  html[data-merge-phone] #mobile-safe-area {
+    display: block;
+    position: fixed;
+    inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    pointer-events: none;
+    z-index: 3;
+  }
+  html[data-merge-phone] #canvas { position: fixed !important; }
+  #mobile-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+  }
+  #mobile-safe-area button {
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    color: #e5f2ee;
+    background: #101b20;
+    border: 1px solid #719594;
+    border-radius: 8px;
+    font: 600 16px/1.2 system-ui, sans-serif;
+  }
+  #mobile-tools output:not(:empty) {
+    flex-basis: 100%;
+    font: 14px/1.2 system-ui, sans-serif;
+    text-align: center;
+  }
+  #mobile-safe-area [hidden] { display: none; }
+  #mobile-rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 24px;
+    color: #e5f2ee;
+    background: radial-gradient(circle at 50% 42%, #14253a 0%, #070c16 72%);
+    font: 600 20px/1.3 system-ui, sans-serif;
+    text-align: center;
+    touch-action: none;
+  }
+  #mobile-rotate[hidden] { display: none; }
+  #mobile-rotate p { margin: 0; letter-spacing: 0.04em; }
+  #mobile-rotate .phone {
+    width: 62px;
+    height: 112px;
+    border: 3px solid #7fe3dc;
+    border-radius: 12px;
+    box-shadow: 0 0 22px #7fe3dc55, inset 0 0 0 5px #070c16, inset 0 0 0 6px #7fe3dc44;
+    animation: mobile-rotate-turn 2.4s ease-in-out infinite;
+  }
+  @keyframes mobile-rotate-turn {
+    0%, 22% { transform: rotate(0deg); }
+    55%, 82% { transform: rotate(-90deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-rotate .phone { animation: none; transform: rotate(-90deg); }
+  }
+</style>
+<div id="mobile-safe-area">
+  <div id="mobile-tools" hidden>
+    <button type="button" id="mobile-zoom"></button>
+    <output role="status"></output>
+  </div>
+</div>
+<div id="mobile-rotate" role="alertdialog" aria-labelledby="mobile-rotate-text" hidden>
+  <div class="phone" aria-hidden="true"></div>
+  <p id="mobile-rotate-text"></p>
+</div>
+<script>
+(() => {
+  if (!matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) > 600) return;
+
+  const root = document.documentElement;
+  const canvas = document.getElementById("canvas");
+  const safeArea = document.getElementById("mobile-safe-area");
+  const toolbar = document.getElementById("mobile-tools");
+  const zoom = document.getElementById("mobile-zoom");
+  const message = toolbar.querySelector("output");
+  const rotate = document.getElementById("mobile-rotate");
+  const rotateText = document.getElementById("mobile-rotate-text");
+  const viewport = document.querySelector('meta[name="viewport"]');
+  if (viewport && !viewport.content.includes("viewport-fit")) viewport.content += ", viewport-fit=cover";
+  const scene = { x: 0, y: 0, w: 1920, h: 1080 };
+  let panel = scene;
+  let screenKind = "film";
+  let playWidth = 1440;
+  let language = navigator.language.startsWith("fr") ? "fr" : "en";
+  let frameMenu = true;
+  // The game lives full screen and on its side. Nothing on the page lets go of either.
+  const canLock = !!(root.requestFullscreen && screen.orientation?.lock);
+  let entering = false;
+  let scheduled = false;
+  let portraitOptions = false;
+  let lastPixelRatio = devicePixelRatio;
+  root.dataset.mergePhone = "";
+  const label = (fr, en) => language === "fr" ? fr : en;
+
+  // Entering full screen, some phones report the page's old size for a moment, and keep the cut-out
+  // margins of the upright page. Measure the glass itself and keep only margins that make sense.
+  function playArea() {
+    const width = Math.max(innerWidth, document.documentElement.clientWidth);
+    const height = Math.max(innerHeight, document.documentElement.clientHeight);
+    const safe = safeArea.getBoundingClientRect();
+    const trusted = safe.width > 0 && safe.height > 0 && safe.width >= width * 0.86 && safe.height >= height * 0.94
+      && safe.right <= width + 1 && safe.bottom <= height + 1;
+    return trusted ? safe : { left: 0, top: 0, width, height, right: width, bottom: height };
+  }
+
+  function redraw() {
+    scheduled = false;
+    const safe = playArea();
+    const portraitMenu = screenKind === "menu" && safe.height > safe.width;
+    const nextPortraitOptions = screenKind === "options" && safe.height > safe.width;
+    const portraitSaves = screenKind === "saves" && safe.height > safe.width;
+    toolbar.hidden = !portraitMenu;
+    zoom.textContent = frameMenu ? label("Vue entière", "Full view") : label("Agrandir le menu", "Enlarge menu");
+    root.dataset.mergeScreen = ["options", "saves"].includes(screenKind) ? "dialog" : screenKind;
+    // The scene and its films are drawn for a wide screen. The menus have their own upright view.
+    const mustRotate = ["game", "film"].includes(screenKind) && safe.height > safe.width;
+    window.mergeTrace?.("layout " + screenKind + " area=" + [safe.left, safe.top, safe.width, safe.height].map(Math.round).join(","));
+    rotateText.textContent = canLock ? label("Touche l’écran pour jouer", "Tap the screen to play")
+      : label("Tourne ton téléphone pour jouer", "Turn your phone to play");
+    if (mustRotate !== !rotate.hidden) {
+      rotate.hidden = !mustRotate;
+      // The game holds itself with its own pause while this page covers it.
+      if (mustRotate) window.dispatchEvent(new Event("merge-rotate-phone"));
+    }
+
+    const framed = (portraitMenu && frameMenu) || nextPortraitOptions || portraitSaves;
+    root.dataset.mergeView = framed ? "framed" : "full";
+    const box = framed ? panel : scene;
+    const header = portraitMenu ? toolbar.offsetHeight : 0;
+    const pad = framed ? 10 : 0;
+    const scale = Math.max(0.01, Math.min((safe.width - 2 * pad) / box.w,
+      (safe.height - header - 2 * pad) / box.h));
+    const w = scene.w * scale;
+    const h = scene.h * scale;
+    const x = safe.left + safe.width / 2 - (box.x + box.w / 2) * scale;
+    const y = safe.top + (safe.height + header) / 2 - (box.y + box.h / 2) * scale;
+    // Do not allocate backing pixels for the black bars or beyond the source artwork.
+    lastPixelRatio = devicePixelRatio;
+    // Keep the full CSS area and hit coordinates. Only the landscape game's
+    // backing store is capped. Menu, options, save slots and films stay native.
+    const budget = screenKind === "game" ? playWidth : scene.w;
+    const pixelsPerCss = Math.min(lastPixelRatio, budget / w);
+    const pixelWidth = Math.max(1, Math.round(w * pixelsPerCss));
+    const pixelHeight = Math.max(1, Math.round(h * pixelsPerCss));
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    Object.assign(canvas.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    canvas.dispatchEvent(new Event("merge-canvas-layout"));
+    if (nextPortraitOptions !== portraitOptions) {
+      portraitOptions = nextPortraitOptions;
+      window.dispatchEvent(new Event("merge-options-layout"));
+    }
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(redraw);
+  }
+  // The glass settles after the event that announces it: look again shortly after.
+  function settle() {
+    schedule();
+    for (const delay of [120, 400, 1000, 2000]) setTimeout(schedule, delay);
+  }
+
+  window.MergeMobileMenu = {
+    loading_audio(active) {
+      window.MergeLoadAudio?.set(active);
+    },
+    // Called only on the single-threaded 4.7.2 template verified at packaging.
+    // When a slow first draw ends just before the next animation callback,
+    // let the browser handle pending audio reads before running Godot again.
+    install_arrival(engine) {
+      const config = engine?.config;
+      const create = config?.getModuleConfig;
+      if (typeof create !== "function") return;
+      config.getModuleConfig = function (...args) {
+        const module = create.apply(this, args);
+        if (!module || module.preMainLoop || module.postMainLoop) return module;
+        let started = null, deadline = 0;
+        const loading = () => screenKind === "dialog" && !document.hidden;
+        window.MergeSceneArrival = {
+          begin() {
+            deadline = 0;
+            started = loading() ? performance.now() : null;
+          }
+        };
+        module.postMainLoop = () => {
+          if (started === null) return;
+          const end = performance.now(), elapsed = end - started;
+          started = null;
+          if (elapsed >= 30 && loading()) {
+            deadline = end + 8;
+            window.__mergeAudioProbe?.mark?.("arrival_armed");
+          }
+        };
+        module.preMainLoop = () => {
+          if (!deadline) return;
+          const until = deadline;
+          deadline = 0;
+          if (performance.now() < until && loading()) {
+            window.__mergeAudioProbe?.mark?.("arrival_yield");
+            return false;
+          }
+        };
+        return module;
+      };
+    },
+    configure_engine(config) {
+      config.canvasResizePolicy = 0;
+      // On phones, reserve enough audio for a missed frame and a texture upload.
+      // Leave explicit engine settings (including the comparison probe) alone.
+      const args = config.args ??= [];
+      if (!args.includes("--audio-output-latency")) {
+        const end = args.indexOf("--");
+        args.splice(end < 0 ? args.length : end, 0, "--audio-output-latency", "80");
+      }
+    },
+    portrait_options() {
+      const safe = safeArea.getBoundingClientRect();
+      return safe.height > safe.width;
+    },
+    show_screen(kind, lang, x, y, w, h, quality) {
+      playWidth = quality === "low" ? 1440 : quality === "medium" ? 1680 : scene.w;
+      if (screenKind !== kind || language !== lang) message.textContent = "";
+      screenKind = kind;
+      language = lang;
+      panel = w > 0 && h > 0 ? { x, y, w, h } : scene;
+      schedule();
+    }
+  };
+  zoom.addEventListener("click", () => { frameMenu = !frameMenu; schedule(); });
+
+  // Browsers only grant full screen from a finger leaving the glass, so every touch asks again
+  // until it holds. Turning the phone then changes nothing, and it stays so until the game is closed.
+  let held = false;
+  async function holdLandscape() {
+    // Once it holds, a touch is only a touch: nothing here may disturb the game under the finger.
+    if (entering || document.hidden || (held && document.fullscreenElement)) return;
+    entering = true;
+    try {
+      if (!document.fullscreenElement && root.requestFullscreen) await root.requestFullscreen({ navigationUI: "hide" });
+      if (document.fullscreenElement && screen.orientation?.lock) {
+        await screen.orientation.lock("landscape");
+        held = true;
+      }
+    } catch { /* Refused without a gesture, or unsupported: the next touch asks again. */ }
+    // Only actual fullscreen, orientation and size changes need a new layout.
+    // A refused lock used to schedule five canvas updates after every tap.
+    finally { entering = false; }
+  }
+  for (const kind of ["touchend", "click"]) window.addEventListener(kind, holdLandscape, true);
+  document.addEventListener("fullscreenchange", () => {
+    // The lock ends with full screen. Take it back as soon as full screen returns.
+    held = false;
+    if (document.fullscreenElement) screen.orientation?.lock?.("landscape").then(() => { held = true; }).catch(() => {});
+    settle();
+  });
+
+  if (new URLSearchParams(location.search).has("trace")) {
+    // Field notes for a phone that misbehaves: what the glass reports, sent to the machine serving the game.
+    const notes = [];
+    const start = performance.now();
+    const note = text => notes.push(Math.round(performance.now() - start) + " " + text);
+    window.mergeTrace = note;
+    const box = () => { const r = canvas.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(","); };
+    note("START " + navigator.userAgent + " screen=" + screen.width + "x" + screen.height + " inner=" + innerWidth + "x" + innerHeight
+      + " dpr=" + devicePixelRatio + " canvas=" + box() + " buffer=" + canvas.width + "x" + canvas.height);
+    for (const kind of ["touchstart", "touchend", "touchcancel"]) window.addEventListener(kind, event => {
+      note(kind + " " + [...event.changedTouches].map(t => t.identifier + "@" + Math.round(t.clientX) + "," + Math.round(t.clientY)).join(" ")
+        + " on=" + (event.target.id || event.target.tagName) + " live=" + event.touches.length
+        + (kind === "touchstart" ? " canvas=" + box() + " inner=" + innerWidth + "x" + innerHeight + " fs=" + !!document.fullscreenElement : ""));
+    }, true);
+    for (const kind of ["mousedown", "mouseup", "pointercancel", "contextmenu"]) window.addEventListener(kind, event => {
+      note(kind + " " + Math.round(event.clientX) + "," + Math.round(event.clientY) + " on=" + (event.target.id || event.target.tagName));
+    }, true);
+    for (const kind of ["blur", "focus", "resize", "merge-rotate-phone"]) window.addEventListener(kind, event => {
+      if (event.target === window) note(kind + " inner=" + innerWidth + "x" + innerHeight + " canvas=" + box());
+    }, true);
+    canvas.addEventListener("blur", () => note("canvas-blur"));
+    document.addEventListener("fullscreenchange", () => note("fullscreen=" + !!document.fullscreenElement));
+    document.addEventListener("visibilitychange", () => note("hidden=" + document.hidden));
+    screen.orientation?.addEventListener?.("change", () => note("orientation=" + screen.orientation.type));
+    setInterval(() => {
+      if (notes.length) fetch("trace", { method: "POST", body: notes.splice(0).join("\n"), keepalive: true }).catch(() => {});
+    }, 700);
+  }
+  screen.orientation?.addEventListener?.("change", settle);
+  new ResizeObserver(schedule).observe(safeArea);
+  window.addEventListener("resize", settle);
+  window.visualViewport?.addEventListener("resize", settle);
+  // Some density changes leave the safe area's CSS dimensions unchanged.
+  setInterval(() => {
+    if (!document.hidden && devicePixelRatio !== lastPixelRatio) schedule();
+  }, 250);
+  redraw();
+})();
+</script>
+
+		<script src="merge-payload-726f4999d533dfd1.js"></script>
+		<script src="merge-video-726f4999d533dfd1.js"></script>
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":37650400,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+window.MergeMobileMenu?.configure_engine(GODOT_CONFIG);
+const engine = new Engine(GODOT_CONFIG);
+window.MergeMobileMenu?.install_arrival(engine);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	window.addEventListener('merge-payload-error', (event) => displayFailureNotice(event.detail), { once: true });
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+

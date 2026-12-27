@@ -1,0 +1,1197 @@
+{
+  "version": "726f4999d533dfd1",
+  "rawBytes": 2156274174,
+  "compressedBytes": 1740090622,
+  "startupBytes": 37815729,
+  "optionalVoicePacks": true,
+  "hasVoicePackLoader": true,
+  "optionalChapterContent": true,
+  "hasChapterContentLoader": true,
+  "hasVideoClipLoader": true,
+  "largestPartBytes": 16782354,
+  "payloads": {
+    "index.wasm": {
+      "bytes": 39514754,
+      "type": "application/wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "startup": true,
+      "parts": [
+        {
+          "path": "payload/index.wasm-00-9a95728397de956a.gz",
+          "rawBytes": 39514754,
+          "compressedBytes": 10170592,
+          "sha256": "9a95728397de956a4953e6741f6e0ec45cf7020da40edfb29d0f490cace3ea30"
+        }
+      ]
+    },
+    "index.pck": {
+      "bytes": 37650400,
+      "type": "application/octet-stream",
+      "sha256": "67ae7237ac84c9c81f62a30ac1343afa11e0a0af41a694fe223af595984ce75e",
+      "startup": true,
+      "parts": [
+        {
+          "path": "payload/index.pck-00-d08ccd8024a5403d.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16159003,
+          "sha256": "d08ccd8024a5403dec56845f7a027d899b46f93b8fb974a04825ed0c8d672b97"
+        },
+        {
+          "path": "payload/index.pck-01-9b7399809c87d3f3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 7780934,
+          "sha256": "9b7399809c87d3f38f70510dfb0b115a286b62c4a7d1b04ace2d8708770d88ec"
+        },
+        {
+          "path": "payload/index.pck-02-df4ddd055ace3e2a.gz",
+          "rawBytes": 4095968,
+          "compressedBytes": 3705200,
+          "sha256": "df4ddd055ace3e2a8191619fd4db7f5f1d713957fc7d4a933bb05c72945d1078"
+        }
+      ]
+    },
+    "voices-fr.pck": {
+      "bytes": 21635448,
+      "type": "application/octet-stream",
+      "sha256": "0517db0cc1273a145e7c396c0150f7954713d7b24bf2d740d54ce3c55cb4f7c2",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr.pck-00-dd58cc9b56aaf3fb.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 14683127,
+          "sha256": "dd58cc9b56aaf3fbf67e00194265708f5de94d61be05d1b5b4a1cf71bec4b8f4"
+        },
+        {
+          "path": "payload/voices-fr.pck-01-3c4be10d6994a786.gz",
+          "rawBytes": 4858232,
+          "compressedBytes": 4255961,
+          "sha256": "3c4be10d6994a7862f97e435f46a71828ccd0fdae905aac9b31cbb5310838733"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_alley_alley_gum_take_1.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-fr-street.pck": {
+      "bytes": 15955936,
+      "type": "application/octet-stream",
+      "sha256": "a5675a5865d639ca600be2af2278a210418f2e353f81eb0fd0fe26b50e250cfe",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr-street.pck-00-2e1ea0190fad0f2e.gz",
+          "rawBytes": 15955936,
+          "compressedBytes": 14306789,
+          "sha256": "2e1ea0190fad0f2e9219976ddd9efca34632b197e74dbce3f18f13182a32d354"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "stage": "street",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_street_atm_dialogue_no_card_1.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-fr-alley.pck": {
+      "bytes": 5909072,
+      "type": "application/octet-stream",
+      "sha256": "a8e25c6d540d9f434541eed841b9a94b053dcce10911e1798e26e28a52946629",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr-alley.pck-00-3a6a2bce6591091b.gz",
+          "rawBytes": 5909072,
+          "compressedBytes": 5364325,
+          "sha256": "3a6a2bce6591091bbf342c270ec0b0497b2aca2a814a169e1e44d94f5d8864f5"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "stage": "alley",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_alley_alley_gum_look.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-fr-roboshack.pck": {
+      "bytes": 8306752,
+      "type": "application/octet-stream",
+      "sha256": "e07752c88d7a0bce9a148e15f99b76cde9f037ad77840501d1a88f4d460a1c61",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr-roboshack.pck-00-c9f2f928cb0ff4a5.gz",
+          "rawBytes": 8306752,
+          "compressedBytes": 7501071,
+          "sha256": "c9f2f928cb0ff4a5b3d55e2e60232049c8103a780645904c5c274a157a7350d3"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "stage": "roboshack",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_roboshack_exit_street_look.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-fr-sperm_bank.pck": {
+      "bytes": 10235052,
+      "type": "application/octet-stream",
+      "sha256": "26189072a610beec2deee0bca7e9052d313d10cc5a69c19db998ed9140ca99a1",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr-sperm_bank.pck-00-fe1b71e185c1f242.gz",
+          "rawBytes": 10235052,
+          "compressedBytes": 9211612,
+          "sha256": "fe1b71e185c1f2420111a09d43aa739cc20b716f4a96fdc0ed6aca6344c12f6d"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "stage": "sperm_bank",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_sperm_bank_counter_look_1.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-fr-staff_room.pck": {
+      "bytes": 10793828,
+      "type": "application/octet-stream",
+      "sha256": "90689535b5ddb5cd57bac4b3d49ce4dc8139dd66110613b9d3e7bccefc6a729c",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-fr-staff_room.pck-00-289fec9d37002cbd.gz",
+          "rawBytes": 10793828,
+          "compressedBytes": 9559527,
+          "sha256": "289fec9d37002cbde3d8b680223242dd876cb3e60594ab7e8bf2fc5dcab28ad2"
+        }
+      ],
+      "voice": {
+        "language": "fr",
+        "stage": "staff_room",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/fr/fr_ch01_bar_barman_dialogue_steak.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en.pck": {
+      "bytes": 18315312,
+      "type": "application/octet-stream",
+      "sha256": "7b850f18b83b9f5b71f8ffeda83e1dbf6cdce157721c90c67705aab33e54ab04",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en.pck-00-e2c8f7bf3a45daac.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 15172761,
+          "sha256": "e2c8f7bf3a45daac0a6f21e3ad1bcd3db9f652e91eab96577ff6357869c86cfa"
+        },
+        {
+          "path": "payload/voices-en.pck-01-075ec954a2c97489.gz",
+          "rawBytes": 1538096,
+          "compressedBytes": 1244582,
+          "sha256": "075ec954a2c97489f4ed8c7f9e3a33b9bc039a163878704e5e9a1c8cdbd98cc4"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_bar_bar_prop_chair_and_table_look_1.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en-street.pck": {
+      "bytes": 13895296,
+      "type": "application/octet-stream",
+      "sha256": "d15716496623573790d70233e539c1452ad4e2be118cc1c41275895ec07a9111",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en-street.pck-00-e275ded1017b95d6.gz",
+          "rawBytes": 13895296,
+          "compressedBytes": 12592434,
+          "sha256": "e275ded1017b95d6a4f21e9bfcdd739ae13d1feae803a62a3380b9805e0df1c9"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "stage": "street",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_street_atm_dialogue_already_charged.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en-alley.pck": {
+      "bytes": 4165388,
+      "type": "application/octet-stream",
+      "sha256": "43b9a68fb00fe366b15dc19bc36ed405f2c8c9864ddc0cb059ec9fdf3db9e3ff",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en-alley.pck-00-59b3d6c22f6c41d9.gz",
+          "rawBytes": 4165388,
+          "compressedBytes": 3764213,
+          "sha256": "59b3d6c22f6c41d94f2f39e5e3e84ae0b689ca0018a96ddfc8cc500817106ea0"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "stage": "alley",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_alley_alley_gum_look.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en-roboshack.pck": {
+      "bytes": 6108012,
+      "type": "application/octet-stream",
+      "sha256": "bd0887cf6e26a22e811ef166efd703b2151167941d8dd8075148c5ec79688ad5",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en-roboshack.pck-00-577aea98263613a4.gz",
+          "rawBytes": 6108012,
+          "compressedBytes": 5452188,
+          "sha256": "577aea98263613a40eb21dbb8370f277da8358db53de12b994c9617d95d75535"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "stage": "roboshack",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_roboshack_exit_street_look.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en-sperm_bank.pck": {
+      "bytes": 8937908,
+      "type": "application/octet-stream",
+      "sha256": "75d49f084b99295cc3d535faee7c1cc1c3345632fa5f3c90a71e1f2c7935d956",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en-sperm_bank.pck-00-60995b719e1c2077.gz",
+          "rawBytes": 8937908,
+          "compressedBytes": 8034767,
+          "sha256": "60995b719e1c2077d362a5d3a3f367d73418aaa1cde3efd0749c6ef0d8368f62"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "stage": "sperm_bank",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_bar_hero_use_with_item_alcool_bottle_full.ogg",
+        "fallback_language": ""
+      }
+    },
+    "voices-en-staff_room.pck": {
+      "bytes": 10143236,
+      "type": "application/octet-stream",
+      "sha256": "c899ca5137718d3831beddf93d98a291682e01b24306c584ab167939dabfd175",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/voices-en-staff_room.pck-00-71b2dafb733bd859.gz",
+          "rawBytes": 10143236,
+          "compressedBytes": 9111745,
+          "sha256": "71b2dafb733bd8598430775d56757f436e863dbb66693e6da4288475f5b8d950"
+        }
+      ],
+      "voice": {
+        "language": "en",
+        "stage": "staff_room",
+        "sample_resource": "res://game/media/audio/voice/mature_dialogue/en/en_ch01_bar_barman_dialogue_steak.ogg",
+        "fallback_language": ""
+      }
+    },
+    "video-fallback-logo_intro.pck": {
+      "bytes": 1239500,
+      "type": "application/octet-stream",
+      "sha256": "844581fa5aadd104967fceba2dcfc952f15af2ceb98b082605b0c356edfd3ad7",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-logo_intro.pck-00-f7a06900df8b7573.gz",
+          "rawBytes": 1239500,
+          "compressedBytes": 1228291,
+          "sha256": "f7a06900df8b7573310a87b064f1672e9e5f67d28dd6250b6b9d3ef5806dba46"
+        }
+      ],
+      "videoFallback": {
+        "id": "logo_intro",
+        "sample_resource": "res://game/media/video/logo_intro.ogv"
+      }
+    },
+    "video-fallback-intro_new_game.pck": {
+      "bytes": 5236816,
+      "type": "application/octet-stream",
+      "sha256": "4203f9ecb68595cdd29a81e24d036a87ef1af0514d57d9bc5d5fd193bc9133a6",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-intro_new_game.pck-00-fa23b5eabb47a428.gz",
+          "rawBytes": 5236816,
+          "compressedBytes": 5204577,
+          "sha256": "fa23b5eabb47a428263dd570a2198d596329ee762003e5eb4dac08e5991f9773"
+        }
+      ],
+      "videoFallback": {
+        "id": "intro_new_game",
+        "sample_resource": "res://game/media/video/intro_new_game.ogv"
+      }
+    },
+    "video-fallback-premium_main_background_loop.pck": {
+      "bytes": 474144,
+      "type": "application/octet-stream",
+      "sha256": "38cebfd1df737dfba18004656b5ebd5835f991f3fe2e6b42a664d064381e1387",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-premium_main_background_loop.pck-00-090d3b3f4dffec61.gz",
+          "rawBytes": 474144,
+          "compressedBytes": 470908,
+          "sha256": "090d3b3f4dffec6147a310609a58683dd41111a2dd4f641c42c2dc8ae485f373"
+        }
+      ],
+      "videoFallback": {
+        "id": "premium_main_background_loop",
+        "sample_resource": "res://game/media/video/premium_main_background_loop.ogv"
+      }
+    },
+    "video-fallback-intro_new_game_en.pck": {
+      "bytes": 5174900,
+      "type": "application/octet-stream",
+      "sha256": "dd306630722933db77da3d9623f7cce135ccd48aa264e86da24a9c40c41cd003",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/video-fallback-intro_new_game_en.pck-00-cd38be4beae51986.gz",
+          "rawBytes": 5174900,
+          "compressedBytes": 5143263,
+          "sha256": "cd38be4beae519867a4fb20767d2b71a4420c8d894188512d0f356937051f331"
+        }
+      ],
+      "videoFallback": {
+        "id": "intro_new_game_en",
+        "sample_resource": "res://game/media/video/intro_new_game_en.ogv"
+      }
+    },
+    "chapter-content.pck": {
+      "bytes": 901069716,
+      "type": "application/octet-stream",
+      "sha256": "d6d36f32d1e595464d3e3ec55b348efdcb33aa4d308038fa84d0c5991ef78783",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/chapter-content.pck-00-bb482e87f4076508.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2671436,
+          "sha256": "bb482e87f40765086b38b0a19a68182b1a7268148e1f5b6d0cf330a52f9b9b98"
+        },
+        {
+          "path": "payload/chapter-content.pck-01-886a00e4aa12c291.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2380397,
+          "sha256": "886a00e4aa12c2910032c9421d7dab804fa36848091491df483550730acea182"
+        },
+        {
+          "path": "payload/chapter-content.pck-02-b46ce557da591211.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1989477,
+          "sha256": "b46ce557da591211f3af498ad453e3d20a095ea04bf158913d80acbaac340312"
+        },
+        {
+          "path": "payload/chapter-content.pck-03-f55b0ddff23eacda.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1867506,
+          "sha256": "f55b0ddff23eacda5e0e3ebc05c5a2337f5f403530f9f1f3b7185aafc795ffd5"
+        },
+        {
+          "path": "payload/chapter-content.pck-04-e19d80889da6ea2a.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2044009,
+          "sha256": "e19d80889da6ea2a26092b1278de7e550417fba02b1478f96a0d987f8daaa912"
+        },
+        {
+          "path": "payload/chapter-content.pck-05-4df7f7fcb0ae7528.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1995417,
+          "sha256": "4df7f7fcb0ae7528c24b5dc673e9fc89dc893ad350a75452779e5145bfc55e3a"
+        },
+        {
+          "path": "payload/chapter-content.pck-06-c69a95ac799ae428.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1970149,
+          "sha256": "c69a95ac799ae4288593549b435e87624d3aabae1fcdb57a4382fdd3b92efc82"
+        },
+        {
+          "path": "payload/chapter-content.pck-07-259e853aa8bf15b0.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2029104,
+          "sha256": "259e853aa8bf15b0da3ebd9b79b4ace8accfaf5fd82601d312df4f504ee6e57c"
+        },
+        {
+          "path": "payload/chapter-content.pck-08-1099a44b9d43680d.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2036241,
+          "sha256": "1099a44b9d43680da41b76e350ee05dc7b5fa78d13d7543ccc748d732e0b40a2"
+        },
+        {
+          "path": "payload/chapter-content.pck-09-a449bb095ba99b1d.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1900465,
+          "sha256": "a449bb095ba99b1deceef32ac9bf5d7553bedff0ca5d99f77ca805148d50435b"
+        },
+        {
+          "path": "payload/chapter-content.pck-10-966e89002ddb2ae3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2044684,
+          "sha256": "966e89002ddb2ae3973cf396bb68cc0b1dce661a835a5074ae2bd253147b64f7"
+        },
+        {
+          "path": "payload/chapter-content.pck-11-e74a65e83c752a39.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2003218,
+          "sha256": "e74a65e83c752a39738c54dddcf6faba9f69bbcb876ea811abc2b17207130f1d"
+        },
+        {
+          "path": "payload/chapter-content.pck-12-cc816b91e891f8c6.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1630471,
+          "sha256": "cc816b91e891f8c615d19f16729de98c50d6bc1e2321236d23bf8206a841fa9f"
+        },
+        {
+          "path": "payload/chapter-content.pck-13-0c1364fcb4d55c62.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1978017,
+          "sha256": "0c1364fcb4d55c6289684a626c9b0a6f3fb7349daad4e08b1e481dc0fde0f901"
+        },
+        {
+          "path": "payload/chapter-content.pck-14-a2893daf7f58c47e.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1722046,
+          "sha256": "a2893daf7f58c47ed7cc2c996a4a348d69ddb3e37c5febe57486d718b076a9bc"
+        },
+        {
+          "path": "payload/chapter-content.pck-15-b228734e9865e0fc.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 13894617,
+          "sha256": "b228734e9865e0fc54214a8e7c92977f09df65055631d91b78e6b490f5caf758"
+        },
+        {
+          "path": "payload/chapter-content.pck-16-3875eeee8339f7fc.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16732579,
+          "sha256": "3875eeee8339f7fc04f4eeb4a14b7f5f5a3acc66c3f2cb3faeb22776963449fb"
+        },
+        {
+          "path": "payload/chapter-content.pck-17-c60932a17b9fb5b6.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16728879,
+          "sha256": "c60932a17b9fb5b63ef6c87e774cff891795b9c2508ab34d89b805090d3fe644"
+        },
+        {
+          "path": "payload/chapter-content.pck-18-d343d40b5b55ac33.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16736054,
+          "sha256": "d343d40b5b55ac333d829a5e88755775acf2f2257b329a42e8e7897a1a8b6495"
+        },
+        {
+          "path": "payload/chapter-content.pck-19-4e225c60c39e7268.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16733521,
+          "sha256": "4e225c60c39e7268811901da40721e100af6ba68e1d933739a9ab3bd45a32a93"
+        },
+        {
+          "path": "payload/chapter-content.pck-20-839b383309f9aa73.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16675297,
+          "sha256": "839b383309f9aa73f38d6097a6de5205f56d173b483cca315d0d3c0526e19243"
+        },
+        {
+          "path": "payload/chapter-content.pck-21-83a44384f86b7beb.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 3169121,
+          "sha256": "83a44384f86b7bebafe8439710d060a5819a871c5cb9151028c58368613d7558"
+        },
+        {
+          "path": "payload/chapter-content.pck-22-17ae8039a1ce588f.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1026806,
+          "sha256": "17ae8039a1ce588f75946c0728cb1ed34c3d0f2a8038d27027c12ca183929d4d"
+        },
+        {
+          "path": "payload/chapter-content.pck-23-9b95b601016eb63a.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 11383175,
+          "sha256": "9b95b601016eb63a8a96fb3be8fa5bfa306172873306914fe8a6c440d7307ae9"
+        },
+        {
+          "path": "payload/chapter-content.pck-24-278503b7ac1d9c96.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16755615,
+          "sha256": "278503b7ac1d9c96c0eac51a8a4070fc3f43dc6edadb38ae2b023b3b2a608bc0"
+        },
+        {
+          "path": "payload/chapter-content.pck-25-7d7d4a1dcf20c90b.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "7d7d4a1dcf20c90bc68e8f88e56feb24c4bf36ec04c734ef4d61698bad0d8f17"
+        },
+        {
+          "path": "payload/chapter-content.pck-26-d98be44580bc7456.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "d98be44580bc74563fbaa7088f1e9b1db4d610588254d5a724e2ffd7bd41f28c"
+        },
+        {
+          "path": "payload/chapter-content.pck-27-a1e149a072424ed8.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "a1e149a072424ed806170110c7df7bc04bb6373bceb5938f206d98c77641e383"
+        },
+        {
+          "path": "payload/chapter-content.pck-28-4253bd7d5e1f4cc1.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "4253bd7d5e1f4cc1d96c75de1a0edc0e107c763f441b259fd223606ac2e29e76"
+        },
+        {
+          "path": "payload/chapter-content.pck-29-23d8311a59286179.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "23d8311a59286179f72f22ec9bc31a18387cc1332f0e6fcd2f5a592b282b2ef8"
+        },
+        {
+          "path": "payload/chapter-content.pck-30-d263abf2b3c0dfd7.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16769056,
+          "sha256": "d263abf2b3c0dfd72820d227def981f2e5667001ca7cc7a65cc7b55faae17158"
+        },
+        {
+          "path": "payload/chapter-content.pck-31-d09ab10f66f5d0ef.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782216,
+          "sha256": "d09ab10f66f5d0effb8831edf023879321bd8c448f5ec4a19c51063be23d24fc"
+        },
+        {
+          "path": "payload/chapter-content.pck-32-a63fbb40f9763aa5.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16780968,
+          "sha256": "a63fbb40f9763aa5693f1171bbc39d8a896cf2494a377fa0b7f2668300499ae9"
+        },
+        {
+          "path": "payload/chapter-content.pck-33-e0c1c1661d28bf95.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782242,
+          "sha256": "e0c1c1661d28bf9550bbbd32994f60ca7f959520d8d203c55f15e0ad8cfaa87b"
+        },
+        {
+          "path": "payload/chapter-content.pck-34-bef2238d46f595fc.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16613725,
+          "sha256": "bef2238d46f595fccc2bb15dc8d4177185d1d8e5115b6ada7531840ec38e25f3"
+        },
+        {
+          "path": "payload/chapter-content.pck-35-b52ab12d3deeeaac.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782277,
+          "sha256": "b52ab12d3deeeaac4b3b949f66d56d2ddad9da221074cad3a0cdc967a6374ee4"
+        },
+        {
+          "path": "payload/chapter-content.pck-36-1e47f40801c34eb7.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782309,
+          "sha256": "1e47f40801c34eb705ece4133d6cacb6ebf55ad2c94ccede358467b4aadaea85"
+        },
+        {
+          "path": "payload/chapter-content.pck-37-be579be2e91a16da.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782333,
+          "sha256": "be579be2e91a16dad6d9425d8f2317bfe231e61be865734f0b1d603eaa020b75"
+        },
+        {
+          "path": "payload/chapter-content.pck-38-fdd7d336a603fca3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782345,
+          "sha256": "fdd7d336a603fca3c2f62f3292cc601efec4c004a4c7373aea16e5541a9ac782"
+        },
+        {
+          "path": "payload/chapter-content.pck-39-1dc4cc5dd21b45b3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16771306,
+          "sha256": "1dc4cc5dd21b45b3207101ed7a2c099d13e78c3675cc029ec734282611ddaac3"
+        },
+        {
+          "path": "payload/chapter-content.pck-40-34643b52586c8e1f.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16771414,
+          "sha256": "34643b52586c8e1fccdb278dd26855d37c969a0ecfe44de39339a96b9578c144"
+        },
+        {
+          "path": "payload/chapter-content.pck-41-4fd9efb09e7d494f.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16781834,
+          "sha256": "4fd9efb09e7d494f9f29ff7fce81e30e9e35ba5faf08cc03aa6213d8fd784830"
+        },
+        {
+          "path": "payload/chapter-content.pck-42-44b7f4cd8447e9b5.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782247,
+          "sha256": "44b7f4cd8447e9b504abf003bab568ff250f2fffe3c318c5b0295ae9159631e5"
+        },
+        {
+          "path": "payload/chapter-content.pck-43-f36f0ef471a75e17.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782187,
+          "sha256": "f36f0ef471a75e171d67fa2f897116fa3c24fc504fd5ad736f26c28369ccad86"
+        },
+        {
+          "path": "payload/chapter-content.pck-44-b28a7672a9052a65.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782320,
+          "sha256": "b28a7672a9052a656e41d983c87c18d47cefc00fc28e83155ca35dbb2a9a97b0"
+        },
+        {
+          "path": "payload/chapter-content.pck-45-ce317d081ebf0b10.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782249,
+          "sha256": "ce317d081ebf0b10266dd07f34395b980e40bdbd7d634bb29f3979ca4c38b7f6"
+        },
+        {
+          "path": "payload/chapter-content.pck-46-33c7c94e10c61ef3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782308,
+          "sha256": "33c7c94e10c61ef39ecfee9dfc324da023100c0d531d1d246e11428105936747"
+        },
+        {
+          "path": "payload/chapter-content.pck-47-e43be901435f0684.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782337,
+          "sha256": "e43be901435f0684c95d80f33ba06d942fef63326491f8785ebfd4be98cc17ee"
+        },
+        {
+          "path": "payload/chapter-content.pck-48-1a7c2a45b9e83d8c.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782304,
+          "sha256": "1a7c2a45b9e83d8c37819d5bdc131d0647392207038feb05ff0f7d7cf526e175"
+        },
+        {
+          "path": "payload/chapter-content.pck-49-fabe48ff055d0de0.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782339,
+          "sha256": "fabe48ff055d0de01242570b6e6d66da1f73c3853022be3a10012537e9d509fb"
+        },
+        {
+          "path": "payload/chapter-content.pck-50-5bb892a4316e893c.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16748764,
+          "sha256": "5bb892a4316e893c86432d2bc62726db40e0da56912ece5ede4d4d59e3981ec4"
+        },
+        {
+          "path": "payload/chapter-content.pck-51-50ed1c8f3e583be2.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 5569020,
+          "sha256": "50ed1c8f3e583be2cf79573876bda167c1a1cc1309bec4666886f0fcdf99917e"
+        },
+        {
+          "path": "payload/chapter-content.pck-52-a854490db4199b44.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2764753,
+          "sha256": "a854490db4199b4445bb40ae45e95aef8ea1b478e5447e7ac416192c28609326"
+        },
+        {
+          "path": "payload/chapter-content.pck-53-d47a188dfdad7bc0.gz",
+          "rawBytes": 11877268,
+          "compressedBytes": 11569374,
+          "sha256": "d47a188dfdad7bc0d7a7c76e1abac99c0563d914567cfb4d5123a8f2988bcf45"
+        }
+      ],
+      "chapter": {
+        "sample_resources": [
+          "res://game/art/variants/refonte/neon_dragon/neon-dragon.png"
+        ],
+        "stage": "bar"
+      }
+    },
+    "chapter-street.pck": {
+      "bytes": 509920916,
+      "type": "application/octet-stream",
+      "sha256": "d79c3762f254650f58af1f7936ba214cffe300fbcbfb1422b74052b8042690ed",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/chapter-street.pck-00-c97fc9c1794dcbf7.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16695792,
+          "sha256": "c97fc9c1794dcbf742cbda5f8af9decf2da943232b8bd607bba96b2e0ad6098c"
+        },
+        {
+          "path": "payload/chapter-street.pck-01-8f9991e78fb756cd.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16663129,
+          "sha256": "8f9991e78fb756cd15c282525585c5b970fee95780638393ea169b2842ebe59c"
+        },
+        {
+          "path": "payload/chapter-street.pck-02-b4dc47ffef070c50.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16470388,
+          "sha256": "b4dc47ffef070c50737b0b9c364002e3b550618b6bc1a73a3483f539b944f276"
+        },
+        {
+          "path": "payload/chapter-street.pck-03-dfb8d3c46040e767.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16734467,
+          "sha256": "dfb8d3c46040e7676a354c685f2bbcfd45b337cad32fb8a7d97d62951a03fd6a"
+        },
+        {
+          "path": "payload/chapter-street.pck-04-97140c230b6114b2.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16688531,
+          "sha256": "97140c230b6114b294e783d21da095a86bd1a0ef500184801ab0afb998c91a03"
+        },
+        {
+          "path": "payload/chapter-street.pck-05-41481bed57e73176.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16737904,
+          "sha256": "41481bed57e73176f95ec00b7e557e2c1dd0121a088e3c86305926c96a9e66b3"
+        },
+        {
+          "path": "payload/chapter-street.pck-06-b31a8e1c23f3dbe5.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782244,
+          "sha256": "b31a8e1c23f3dbe534d56e33362242477a36557c25c7b78492291fdeffb87164"
+        },
+        {
+          "path": "payload/chapter-street.pck-07-c3e2cc8e079113d7.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782216,
+          "sha256": "c3e2cc8e079113d7ed9d8bd600c3b8af044d19dd6e31756c76f261e624695708"
+        },
+        {
+          "path": "payload/chapter-street.pck-08-e5ef361eaa3c43ee.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "e5ef361eaa3c43ee2483614db9d22fff964846e724cf79ddd1c1edaf07f6c3de"
+        },
+        {
+          "path": "payload/chapter-street.pck-09-3c227fec050b2a1e.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "3c227fec050b2a1ebd252aab083b728b53e3a4651554a694672b7b4cf6bcd9c8"
+        },
+        {
+          "path": "payload/chapter-street.pck-10-7195727bb0c0f0da.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782209,
+          "sha256": "7195727bb0c0f0dad59ff66d4f77e909c12f826a34831a443e2d4853e329d184"
+        },
+        {
+          "path": "payload/chapter-street.pck-11-a81ed1ca9a0c7db4.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782255,
+          "sha256": "a81ed1ca9a0c7db40a6f51e0a8009b293c397e3f4355bbac418b2935b54ab0a0"
+        },
+        {
+          "path": "payload/chapter-street.pck-12-5a50d7856a271598.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782331,
+          "sha256": "5a50d7856a2715982f6e26e4b71362ff4be040592b3181f160cde7ce19002c1c"
+        },
+        {
+          "path": "payload/chapter-street.pck-13-2b11e1755cecc714.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782213,
+          "sha256": "2b11e1755cecc714e65faa668fb244eafec9d2ee919f94394ae74acaaf761484"
+        },
+        {
+          "path": "payload/chapter-street.pck-14-02a972e998bd48a4.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782267,
+          "sha256": "02a972e998bd48a49171d49f3afb953a6775b31b4b4bf3209d6be86a7e36030b"
+        },
+        {
+          "path": "payload/chapter-street.pck-15-802d4cd820bfad73.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16781255,
+          "sha256": "802d4cd820bfad7313f3514cc5b0f3aac09409e0700df3a3c27800939a2998af"
+        },
+        {
+          "path": "payload/chapter-street.pck-16-5c218a3bd23a46f1.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16781912,
+          "sha256": "5c218a3bd23a46f13cbb19e6c6349a5d9a56e7539aa974ed9ab58f34f2382655"
+        },
+        {
+          "path": "payload/chapter-street.pck-17-e8df299c09c6a02e.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16781756,
+          "sha256": "e8df299c09c6a02ef61e9348a62918be603bb8138b22bec41880c226af787a2d"
+        },
+        {
+          "path": "payload/chapter-street.pck-18-bf59e3302c87b091.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16481254,
+          "sha256": "bf59e3302c87b091670853a92a5c85158f5d4f6d38850cac36626d857cab585a"
+        },
+        {
+          "path": "payload/chapter-street.pck-19-9016722528a5d22a.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16692681,
+          "sha256": "9016722528a5d22aee66ff6604266e2b87929639eb5de818b6280aa1296ef87a"
+        },
+        {
+          "path": "payload/chapter-street.pck-20-e461b8495fcf2d40.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16755451,
+          "sha256": "e461b8495fcf2d40a176c4e53f3caab518381052a932e94d445bfc5720c2efb1"
+        },
+        {
+          "path": "payload/chapter-street.pck-21-bfe5afeb5dd803cc.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16737016,
+          "sha256": "bfe5afeb5dd803cc9aa040b7ff2fc2c2080f1ee530dc0ea74444adcb6e06c17f"
+        },
+        {
+          "path": "payload/chapter-street.pck-22-91eb343855c44813.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16746183,
+          "sha256": "91eb343855c44813710372d2bd79ed3ce3d24d6e62490da613570b0f861aab5a"
+        },
+        {
+          "path": "payload/chapter-street.pck-23-ae62a92e18229db6.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 12523622,
+          "sha256": "ae62a92e18229db649cc77c8f8868a0aa9df3e2cc9d18a6fa53add28aaf76b49"
+        },
+        {
+          "path": "payload/chapter-street.pck-24-695b1cbf5b5a1e31.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2345700,
+          "sha256": "695b1cbf5b5a1e315f99d2aa7f8efd37fcea38e020d7946ae3abcd4b5cdbb423"
+        },
+        {
+          "path": "payload/chapter-street.pck-25-b6df62722983cfc7.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 1999179,
+          "sha256": "b6df62722983cfc713976ef568d651940953258dfa9e24c08adba10f732612a5"
+        },
+        {
+          "path": "payload/chapter-street.pck-26-44ec48a2aaab76f4.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 2279249,
+          "sha256": "44ec48a2aaab76f4be748843d45003af8ff6c9adf1d3053fe2040ab416031feb"
+        },
+        {
+          "path": "payload/chapter-street.pck-27-58182219f4d93587.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 15353861,
+          "sha256": "58182219f4d93587f6d1205e0042228e402e50b2051873bed4cebf4446f672d9"
+        },
+        {
+          "path": "payload/chapter-street.pck-28-7cabe47eb1289d22.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16738310,
+          "sha256": "7cabe47eb1289d220ba198f43a3cef65a5c69dabb41d1dc3832f2d9d25b86dad"
+        },
+        {
+          "path": "payload/chapter-street.pck-29-f6585a3aed6f57f1.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16742416,
+          "sha256": "f6585a3aed6f57f1922c872ecedc0d7bd531ffdf2e397c7778ff02c1bb55e1f2"
+        },
+        {
+          "path": "payload/chapter-street.pck-30-3e84cd027349b59e.gz",
+          "rawBytes": 6604436,
+          "compressedBytes": 6552010,
+          "sha256": "3e84cd027349b59e3efe2d669705d2c9e8f0451991b6c51c2f0bb6aff8250823"
+        }
+      ],
+      "chapter": {
+        "sample_resources": [
+          "res://game/art/variants/scenes/main_street/main_street_main_1_hd.webp"
+        ],
+        "stage": "street"
+      }
+    },
+    "chapter-alley.pck": {
+      "bytes": 318412616,
+      "type": "application/octet-stream",
+      "sha256": "fbd34e42c31b531301f91dbbbc04ba1ad8bee98783b4ed7f7e82d753b7ef02d6",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/chapter-alley.pck-00-40d730ac7f370513.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16707470,
+          "sha256": "40d730ac7f370513afb361e261be09967433c511c0eb1186c0148511bd7aaf0f"
+        },
+        {
+          "path": "payload/chapter-alley.pck-01-cbe932509437ebc5.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16727186,
+          "sha256": "cbe932509437ebc50b2e9bdf740232d2092f78bb9972ee197055ac3c3974142f"
+        },
+        {
+          "path": "payload/chapter-alley.pck-02-5576dfe0dd2c3ab0.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16702286,
+          "sha256": "5576dfe0dd2c3ab0a8dc272357aafd0508ef6859d72ad7efe13f0828d8e47f67"
+        },
+        {
+          "path": "payload/chapter-alley.pck-03-d43a5a878bf01f85.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16729429,
+          "sha256": "d43a5a878bf01f85cdaa88fae19d515f9c5f112edd961b3ee0214c70b256cd9d"
+        },
+        {
+          "path": "payload/chapter-alley.pck-04-42b8cdd1ac979771.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16730344,
+          "sha256": "42b8cdd1ac97977179a5a45a0a925cc2bb47cb434a01cf962c92597b69a24838"
+        },
+        {
+          "path": "payload/chapter-alley.pck-05-3547f0e169060df3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16717938,
+          "sha256": "3547f0e169060df3ce6329d11aaba3b2cec80a1d7938ad81f91dd0d0d4788b34"
+        },
+        {
+          "path": "payload/chapter-alley.pck-06-c5d3f101a7200396.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16727596,
+          "sha256": "c5d3f101a720039616a7f3a9ef53ac14ebdd2287457d02d23aa6d83f627671a0"
+        },
+        {
+          "path": "payload/chapter-alley.pck-07-11a3df30313700d0.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16720669,
+          "sha256": "11a3df30313700d0ef2e8df1a2b8ecf00090d5f790881a5b2dfcf6ced41bd615"
+        },
+        {
+          "path": "payload/chapter-alley.pck-08-6b0ccc5961ccbb87.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16717285,
+          "sha256": "6b0ccc5961ccbb872bf9871b4db7028727d30f7fa190fa62e38cb5c0211777fd"
+        },
+        {
+          "path": "payload/chapter-alley.pck-09-4f4bf776f879b5a3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16699440,
+          "sha256": "4f4bf776f879b5a353c814aec1ca917893c920eec693fb915ff5ed5ef9c24185"
+        },
+        {
+          "path": "payload/chapter-alley.pck-10-2baa8feb6c3e2134.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16587359,
+          "sha256": "2baa8feb6c3e213476c88cb5b1592b09f0cd948e526b901e35fb24ab72996c11"
+        },
+        {
+          "path": "payload/chapter-alley.pck-11-e7ac8f0f8a65113c.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16731199,
+          "sha256": "e7ac8f0f8a65113c304a210b5934f17438253ff99c47fc6c344ced9fb17e7c01"
+        },
+        {
+          "path": "payload/chapter-alley.pck-12-903720bbbb573b32.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16708928,
+          "sha256": "903720bbbb573b32b8d3d70071353ee9dcbdc1a2d28da78157f2a8a59aca82ea"
+        },
+        {
+          "path": "payload/chapter-alley.pck-13-a0057e7a8dc832ec.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16716033,
+          "sha256": "a0057e7a8dc832ec547f9e00dccc43d8e646982970ca6291ca7d262728cae0fd"
+        },
+        {
+          "path": "payload/chapter-alley.pck-14-515cf8d299ec14d9.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16721155,
+          "sha256": "515cf8d299ec14d948e9310dbf97cdd295450498375a87f97df43a184f78a344"
+        },
+        {
+          "path": "payload/chapter-alley.pck-15-33347c2392b55c96.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16718363,
+          "sha256": "33347c2392b55c96d4fd49820ca0d718b3fa0fe14df6dea2ffc1b9f98451a160"
+        },
+        {
+          "path": "payload/chapter-alley.pck-16-c07bd0e1c85f8572.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16729260,
+          "sha256": "c07bd0e1c85f8572ec995d88e5d09216a0e435a7f736607554f4b8f348ed4a99"
+        },
+        {
+          "path": "payload/chapter-alley.pck-17-16559761c653318c.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16715261,
+          "sha256": "16559761c653318cff05029ef42560664b4640a859d2d4ce25ed736399d9f1a3"
+        },
+        {
+          "path": "payload/chapter-alley.pck-18-d0580bd759d6ba8b.gz",
+          "rawBytes": 16422728,
+          "compressedBytes": 16367736,
+          "sha256": "d0580bd759d6ba8b294d158eebf0c3f2f8561e289c886fe949d9b8190fdaf1c7"
+        }
+      ],
+      "chapter": {
+        "sample_resources": [
+          "res://game/art/variants/scenes/main_alley/alley.main_hd.webp"
+        ],
+        "stage": "alley"
+      }
+    },
+    "chapter-roboshack.pck": {
+      "bytes": 163385952,
+      "type": "application/octet-stream",
+      "sha256": "54e6fe2446de44859b1e299918074ddd0aa8c5447491e9f17ac0ee55cb8d1665",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/chapter-roboshack.pck-00-db5cc70b732d0667.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16694662,
+          "sha256": "db5cc70b732d06676ff9efd29fea87964ec8e21b44a90e9415259428af0ce34c"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-01-e956a724aef10a2d.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16719104,
+          "sha256": "e956a724aef10a2d2a3d75709e48bc358fb23f018ce44c4f2eea6402bc77a4d2"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-02-2a0f033eb6e4c8c2.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16731258,
+          "sha256": "2a0f033eb6e4c8c29774e753bc96070a0b461a808ac9e0a0f0147077fdb965eb"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-03-282de0e947d6827b.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16718530,
+          "sha256": "282de0e947d6827b13c7cd26b8cf5b95d9a600b59207dcca2845d48425fc9520"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-04-2708e36399c1031d.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16647524,
+          "sha256": "2708e36399c1031d8100f4f34bc30ba779781b84fb2ccba439c7d33ac6964a5c"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-05-9a74d598a33a17e3.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16681451,
+          "sha256": "9a74d598a33a17e36a6dc5213ea0504ed72e3375bbeca9b2d0abe77bb403e3c2"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-06-02c5dc9dec8f5616.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16782354,
+          "sha256": "02c5dc9dec8f5616f0e77f3c41d3a5b713ee6b4eff5357f990dfa286f4806ac2"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-07-e4caaef917b26579.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16705883,
+          "sha256": "e4caaef917b26579406faacfbca52a15b7bf6e35e0b8a5fda6ab959c73426b5d"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-08-40bde7247e107485.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 16695075,
+          "sha256": "40bde7247e1074859f8966afe0af08780b0ef8b8278fc21ea03c72312992cbc7"
+        },
+        {
+          "path": "payload/chapter-roboshack.pck-09-83d7b036524fe656.gz",
+          "rawBytes": 12391008,
+          "compressedBytes": 12333795,
+          "sha256": "83d7b036524fe656482c147bb9f47b85d4e26e401108ef9ab68db71d29d1d2bb"
+        }
+      ],
+      "chapter": {
+        "sample_resources": [
+          "res://game/art/variants/scenes/main_roboshack/roboshack_main_hd.webp"
+        ],
+        "stage": "roboshack"
+      }
+    },
+    "chapter-sperm_bank.pck": {
+      "bytes": 6391980,
+      "type": "application/octet-stream",
+      "sha256": "0b64df41e1921e8d76cb925fe272386ed1923db924f12d41c21f8cd5c970c2a5",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/chapter-sperm_bank.pck-00-c1bc525449be6e28.gz",
+          "rawBytes": 6391980,
+          "compressedBytes": 6251206,
+          "sha256": "c1bc525449be6e283929b029648ff63485ff3c81eb724548a5e6c05dc3181da8"
+        }
+      ],
+      "chapter": {
+        "sample_resources": [
+          "res://game/art/variants/scenes/main_sperm_bank/sperm_bank_main_hd.webp"
+        ],
+        "stage": "sperm_bank"
+      }
+    },
+    "chapter-staff_room.pck": {
+      "bytes": 33401240,
+      "type": "application/octet-stream",
+      "sha256": "27f8276d114545ebfa0ed8f90625de822ee775a65c269364e80f91c0a733e91b",
+      "startup": false,
+      "parts": [
+        {
+          "path": "payload/chapter-staff_room.pck-00-de7bb007435309a5.gz",
+          "rawBytes": 16777216,
+          "compressedBytes": 6222898,
+          "sha256": "de7bb007435309a54e61787627da595096f692c898ce7c0ed1b865595d3ed44a"
+        },
+        {
+          "path": "payload/chapter-staff_room.pck-01-3301a12bf6ce6891.gz",
+          "rawBytes": 16624024,
+          "compressedBytes": 2189268,
+          "sha256": "3301a12bf6ce6891138782fc0e4b29124ad72c8a235966e3938d2d50898cbbd8"
+        }
+      ],
+      "chapter": {
+        "sample_resources": [
+          "res://game/art/sprites/props/ch01/staff_room/conveyor.png"
+        ],
+        "stage": "staff_room"
+      }
+    }
+  },
+  "copied": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.icon.png",
+    "index.js",
+    "index.png"
+  ],
+  "videos": [
+    {
+      "id": "logo_intro",
+      "path": "clips/logo_intro-449380dd672f0fcb.mp4",
+      "bytes": 1475301,
+      "sha256": "449380dd672f0fcb80b4240de0e7adf195568d12f482c60cd9ee77408cf7fe73"
+    },
+    {
+      "id": "intro_new_game",
+      "path": "clips/intro_new_game-b358fcdd5483af47.mp4",
+      "bytes": 5532145,
+      "sha256": "b358fcdd5483af47213c16d499a0bfa31ef94173469f3a91766d192aa5290c1f"
+    },
+    {
+      "id": "premium_main_background_loop",
+      "path": "clips/premium_main_background_loop-db6ce31378b397cb.mp4",
+      "bytes": 406340,
+      "sha256": "db6ce31378b397cb8270d2de4ab03b47843587b5f17dd05c4ab85ff3f2d7548e"
+    },
+    {
+      "id": "intro_new_game_en",
+      "path": "clips/intro_new_game_en-f10bb776e5009b9b.mp4",
+      "bytes": 5551971,
+      "sha256": "f10bb776e5009b9bb226309a96dd06edd9dbb7428a2435f6a09d7c8f5b295438"
+    }
+  ],
+  "videoBytes": 12965757
+}
