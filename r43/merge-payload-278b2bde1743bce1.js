@@ -310,14 +310,97 @@
     // Chaque morceau est contrôlé ici ; le jeu n'a plus à relire tout le paquet.
     window.MergeSegmentsVerifies = true;
     const avance = new Map();
+    // Recevoir et contrôler se fait à part, hors du fil qui dessine le jeu.
+    // Une demande sans réponse après 6 secondes, ou arrêtée en route 12 secondes, est coupée et refaite, avec un délai doublé jusqu'à 30 : sans cela, l'écran de chargement attendait sans fin.
+    const OUVRIER = `
+        let cache = false;
+        const attendre = ms => new Promise(r => setTimeout(r, ms));
+        async function prendre({ url, relire, taille, sha }) {
+            for (let essai = 1; ; essai++) {
+                const coupe = new AbortController();
+                let minuterie, definitif = false;
+                let recu = false;
+                const veiller = () => {
+                    clearTimeout(minuterie);
+                    minuterie = setTimeout(() => cache ? veiller() : coupe.abort(new Error("plus rien n'arrive")), Math.min((recu ? 12000 : 6000) * 2 ** (essai - 1), 30000));
+                };
+                try {
+                    veiller();
+                    // Relance : hors du cache, et sans témoins de connexion pour que le navigateur ouvre une autre liaison.
+                    const r = await fetch(url, { cache: essai > 1 ? "no-store" : relire ? "reload" : "default", credentials: essai % 2 ? "same-origin" : "omit", signal: coupe.signal });
+                    if (!r.ok) {
+                        definitif = r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429;
+                        throw new Error("HTTP " + r.status);
+                    }
+                    const lecteur = r.body.getReader(), bouts = [];
+                    for (;;) {
+                        veiller();
+                        const { done, value } = await lecteur.read();
+                        if (done) break;
+                        recu = true;
+                        bouts.push(value);
+                    }
+                    const corps = new Blob(bouts);
+                    const controle = corps.size === taille && Boolean(self.crypto?.subtle);
+                    if (controle) {
+                        clearTimeout(minuterie);
+                        const vu = new Uint8Array(await crypto.subtle.digest("SHA-256", await corps.arrayBuffer()));
+                        if (Array.from(vu, o => o.toString(16).padStart(2, "0")).join("") !== sha) throw new Error("abîmé");
+                    }
+                    return { corps, controle, entetes: ["Content-Encoding", "Content-Length"].flatMap(n => r.headers.has(n) ? [[n, r.headers.get(n)]] : []) };
+                } catch (erreur) {
+                    if (definitif || essai >= 6) throw erreur;
+                    await attendre(500 * essai);
+                } finally {
+                    clearTimeout(minuterie);
+                }
+            }
+        }
+        onmessage = async ({ data }) => {
+            if ("cache" in data) { cache = data.cache; return; }
+            try { postMessage({ id: data.id, ...await prendre(data) }); }
+            catch (erreur) { postMessage({ id: data.id, erreur: String(erreur?.message || erreur) }); }
+        };`;
+    const demandes = new Map();
+    let ouvrier = null, numero = 0;
+    try {
+        ouvrier = new Worker(URL.createObjectURL(new Blob([OUVRIER], { type: "text/javascript" })));
+        ouvrier.onmessage = ({ data }) => {
+            const demande = demandes.get(data.id);
+            demandes.delete(data.id);
+            if (data.erreur) demande.rater(new Error(`Le segment ${demande.part.path} est indisponible (${data.erreur}).`));
+            else demande.rendre({ headers: new Headers(data.entetes), corps: data.corps, controle: data.controle });
+        };
+        // Un navigateur qui refuse l'ouvrier : tout repasse par la page, comme avant.
+        ouvrier.onerror = () => {
+            ouvrier = null;
+            for (const d of demandes.values()) recevoirIci(d.part, d.reload).then(d.rendre, d.rater);
+            demandes.clear();
+        };
+        const dire = () => ouvrier?.postMessage({ cache: document.hidden });
+        document.addEventListener("visibilitychange", dire);
+        dire();
+    } catch { ouvrier = null; }
+    async function recevoirIci(part, reload) {
+        const r = await nativeFetch(new URL(part.path, base), { cache: reload ? "reload" : "default" });
+        if (!r.ok) throw new Error(`Le segment ${part.path} est indisponible (HTTP ${r.status}).`);
+        return { headers: r.headers, corps: await r.blob(), controle: false };
+    }
+    function recevoir(part, reload) {
+        if (!ouvrier) return recevoirIci(part, reload);
+        return new Promise((rendre, rater) => {
+            const id = ++numero;
+            demandes.set(id, { part, reload, rendre, rater });
+            ouvrier.postMessage({ id, url: new URL(part.path, base).href, relire: Boolean(reload), taille: part.compressedBytes, sha: part.sha256 });
+        });
+    }
     function tirer(part, reload) {
         let p = reload ? undefined : avance.get(part.path);
         if (!p) {
-            p = nativeFetch(new URL(part.path, base), { cache: reload ? "reload" : "default" }).then(async r => {
-                if (!r.ok) throw new Error(`Le segment ${part.path} est indisponible (HTTP ${r.status}).`);
-                const corps = await r.blob();
+            p = recevoir(part, reload).then(async r => {
+                const corps = r.corps;
                 if (corps.size !== part.compressedBytes || !window.crypto?.subtle) window.MergeSegmentsVerifies = false;
-                else {
+                else if (!r.controle) {
                     const vu = new Uint8Array(await crypto.subtle.digest("SHA-256", await corps.arrayBuffer()));
                     if (Array.from(vu, o => o.toString(16).padStart(2, "0")).join("") !== part.sha256) throw new Error(`Le segment ${part.path} est abîmé.`);
                 }
@@ -349,6 +432,7 @@
             while (suivant < spec.parts.length) {
                 while (document.hidden || enAttente >= RESERVE || filmAttendu()) await new Promise(r => setTimeout(r, 500));
                 const part = spec.parts[suivant++];
+                if (!part) break;   // un autre bras a pris le dernier pendant l'attente
                 if (part.pris) continue;
                 for (let k = 0; k < 3; k++) {
                     try { await tirer(part, k > 0); break; } catch { await new Promise(r => setTimeout(r, 1500)); }
@@ -368,6 +452,8 @@
         let reader = null;
         let decodedLength = 0;
         let activePart = "";
+        let souffle = 0;
+        const reprise = new MessageChannel(); // setTimeout imposerait 4 ms de plus à chaque pause
 
         return new ReadableStream({
             async pull(controller) {
@@ -401,6 +487,14 @@
                             if (cancelled) return;
                         }
 
+                        // Décompresser 16 Mo d'un trait fait sauter des images : laisser la page dessiner toutes les 4 ms.
+                        // Onglet caché : pas de pause, le navigateur l'étirerait à une seconde.
+                        if (!document.hidden && performance.now() - souffle > 4) {
+                            await new Promise(r => { reprise.port1.onmessage = r; reprise.port2.postMessage(0); });
+                            souffle = performance.now();
+                            if (cancelled) return;
+                            if (signal?.aborted) throw signal.reason;
+                        }
                         const chunk = await reader.read();
                         if (pause && document.hidden) await waitForPage(signal);
                         if (cancelled) return;
