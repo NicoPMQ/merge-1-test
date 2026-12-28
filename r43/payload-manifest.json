@@ -1,8 +1,8 @@
 {
-  "version": "69a9bbf532799b98",
-  "rawBytes": 2192547562,
-  "compressedBytes": 1774827420,
-  "startupBytes": 42581891,
+  "version": "ca24a33a9f20f98f",
+  "rawBytes": 2192591614,
+  "compressedBytes": 1774825726,
+  "startupBytes": 42580197,
   "optionalVoicePacks": true,
   "hasVoicePackLoader": true,
   "optionalChapterContent": true,
@@ -25,28 +25,28 @@
       ]
     },
     "index.pck": {
-      "bytes": 43821752,
+      "bytes": 43865804,
       "type": "application/octet-stream",
-      "sha256": "b0e568e8b16f0956f42b5fd48c15a7dc2890ad36d2c56c2840f94b12ba7fb12a",
+      "sha256": "90cba66163304cbf700b8e3a745c996e8dbceb1ca978a23fe1fab817a1d4cb7a",
       "startup": true,
       "parts": [
         {
-          "path": "payload/index.pck-00-da21ec92adcffba0.gz",
+          "path": "payload/index.pck-00-d78ba2e882925c0a.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 16225236,
-          "sha256": "da21ec92adcffba0a576155308d7c8e4e0a5a64ce5c90f59aefe02f6b940de5e"
+          "compressedBytes": 16225238,
+          "sha256": "d78ba2e882925c0a45148e7c0a3d4fd08ea5aa8a41f038bd10feb43851a243d9"
         },
         {
-          "path": "payload/index.pck-01-e309012572381ac6.gz",
+          "path": "payload/index.pck-01-41e27158af9ac586.gz",
           "rawBytes": 16777216,
-          "compressedBytes": 9641085,
-          "sha256": "e309012572381ac6c8bb37f9034680dba1da656c0dc6ecf4df9667c990e1373e"
+          "compressedBytes": 9640827,
+          "sha256": "41e27158af9ac5865575bbb26ceb41adb269b24fc62105ae4b8666a0404a1975"
         },
         {
-          "path": "payload/index.pck-02-521c8f388bdf1131.gz",
-          "rawBytes": 10267320,
-          "compressedBytes": 6544978,
-          "sha256": "521c8f388bdf1131a0c26c47adbba7aa9c9dfe461ccf05666182fb6c3d48cd5e"
+          "path": "payload/index.pck-02-12b20a9ce37a4ca0.gz",
+          "rawBytes": 10311372,
+          "compressedBytes": 6543540,
+          "sha256": "12b20a9ce37a4ca0a0f6c8e4a3f72249c0b4c496a630570274dd35055f7685e2"
         }
       ]
     },
