@@ -223,4 +223,4 @@
             if (current?.serial === serial) current.video.volume = Math.max(0, Math.min(1, volume));
         },
     }) });
-})({"logo_intro":"clips/logo_intro-449380dd672f0fcb.mp4","intro_new_game":"clips/intro_new_game-796eb2751ec10058.mp4","premium_main_background_loop":"clips/premium_main_background_loop-db6ce31378b397cb.mp4","intro_new_game_en":"clips/intro_new_game_en-f10bb776e5009b9b.mp4"});
+})({"logo_intro":"clips/logo_intro-449380dd672f0fcb.mp4","intro_new_game":"clips/intro_new_game-62a4b2c887e7dc20.mp4","premium_main_background_loop":"clips/premium_main_background_loop-db6ce31378b397cb.mp4","intro_new_game_en":"clips/intro_new_game_en-f10bb776e5009b9b.mp4"});
